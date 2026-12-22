@@ -5,5 +5,9 @@ export interface SectionProps {
   variant?: string;
   guestName?: string;
   guestAddress?: string;
+  guestToken?: string;
+  guestQuota?: number;
+  showQr?: boolean;
+  embedded?: boolean;
   onOpenInvitation?: () => void;
 }

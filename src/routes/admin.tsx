@@ -60,7 +60,9 @@ import {
 export const Route = createFileRoute("/admin")({
   validateSearch: (search: Record<string, unknown>) => {
     return {
-      tab: (search.tab as string) || "Dashboard",
+      tab: ["Template Builder", "Komponen Template", "File Template"].includes(search.tab as string)
+        ? "Preview Template"
+        : (search.tab as string) || "Dashboard",
     };
   },
   component: Admin,
@@ -69,9 +71,6 @@ export const Route = createFileRoute("/admin")({
 const menu = [
   "Dashboard",
   "User",
-  "Template Builder",
-  "File Template",
-  "Komponen Template",
   "Preview Template",
   "Transaksi",
   "Paket Harga",
@@ -317,7 +316,7 @@ function Admin() {
   const [componentsList, setComponentsList] = useState<any[]>([]);
 
   // Selected Template for Previewing
-  const [previewTemplateId, setPreviewTemplateId] = useState("t1");
+  const [previewTemplateId, setPreviewTemplateId] = useState("t15");
   const [mobilePreviewTab, setMobilePreviewTab] = useState("Home");
   const [previewModePhone, setPreviewModePhone] = useState(true);
 
@@ -451,7 +450,7 @@ function Admin() {
 
     const storedUsers = localStorage.getItem("sakinah_admin_users");
     const storedTxs = localStorage.getItem("sakinah_admin_txs");
-    const storedTmpls = localStorage.getItem("sakinah_admin_tmpls");
+    // Legacy template records are retained in localStorage but not displayed.
     const storedWebs = localStorage.getItem("sakinah_admin_webs");
 
     // Load templates builder states
@@ -481,20 +480,8 @@ function Admin() {
     }
     setTransactionsList(txs);
 
-    let tmpls = defaultTemplates;
-    if (storedTmpls) {
-      try {
-        const parsed = JSON.parse(storedTmpls);
-        if (Array.isArray(parsed)) {
-          const existingIds = new Set(parsed.map((t: any) => t.id));
-          const missingDefaults = defaultTemplates.filter((dt: any) => !existingIds.has(dt.id));
-          tmpls = [...parsed, ...missingDefaults];
-        }
-      } catch (e) {
-        console.error("Error parsing storedTmpls", e);
-      }
-    }
-    setTemplatesList(tmpls);
+    // Keep historical template data in storage as a backup, but expose one supported design.
+    setTemplatesList(defaultTemplates.filter((t) => t.id === "t15"));
 
     let webs = [
       { sub: "di-ra", groom: "bibi", bride: "rarw", pkg: "Mawaddah", status: "Aktif", date: "30 Mei 2026" },
@@ -708,7 +695,7 @@ function Admin() {
         // Trigger loading stored states in-place
         const storedUsers = localStorage.getItem("sakinah_admin_users");
         const storedTxs = localStorage.getItem("sakinah_admin_txs");
-        const storedTmpls = localStorage.getItem("sakinah_admin_tmpls");
+        // Legacy template records are retained in localStorage but not displayed.
         const storedWebs = localStorage.getItem("sakinah_admin_webs");
 
         let users = defaultUsers;
@@ -729,18 +716,7 @@ function Admin() {
         }
         setTransactionsList(txs);
 
-        let tmpls = defaultTemplates;
-        if (storedTmpls) {
-          try {
-            const parsed = JSON.parse(storedTmpls);
-            if (Array.isArray(parsed)) {
-              const existingIds = new Set(parsed.map((t: any) => t.id));
-              const missingDefaults = defaultTemplates.filter((dt: any) => !existingIds.has(dt.id));
-              tmpls = [...parsed, ...missingDefaults];
-            }
-          } catch (e) {}
-        }
-        setTemplatesList(tmpls);
+        setTemplatesList(defaultTemplates.filter((t) => t.id === "t15"));
 
         let webs = [
           { sub: "di-ra", groom: "bibi", bride: "rarw", pkg: "Mawaddah", status: "Aktif", date: "30 Mei 2026" },
@@ -772,8 +748,9 @@ function Admin() {
   };
 
   const handleSaveTemplates = (next: any[]) => {
-    setTemplatesList(next);
-    localStorage.setItem("sakinah_admin_tmpls", JSON.stringify(next));
+    const active = next.filter((t) => t.id === "t15");
+    setTemplatesList(active.length ? active : defaultTemplates.filter((t) => t.id === "t15"));
+    // Do not replace legacy storage: this UI has one active design, not a destructive migration.
     window.dispatchEvent(new Event("sakinah_admin_tmpls_changed"));
   };
 
@@ -1529,7 +1506,7 @@ function Admin() {
         )}
 
         {/* -------------------- 3C. TAB: FILE TEMPLATE (LIST TEMPLATES) -------------------- */}
-        {tab === "File Template" && (
+        {false && tab === "File Template" && (
           <div className="space-y-6">
             
             <div className="flex justify-between items-center">
@@ -1678,302 +1655,12 @@ function Admin() {
 
         {/* -------------------- 3E. TAB: PREVIEW TEMPLATE -------------------- */}
         {tab === "Preview Template" && (
-          <div className="grid gap-6 lg:grid-cols-12 max-w-6xl">
-            
-            {/* Control Sidebar (Col Span: 4) */}
-            <div className="lg:col-span-4 rounded-2xl border border-border bg-card p-5 space-y-4 h-fit">
-              <h3 className="font-display font-semibold text-xs text-muted-foreground uppercase tracking-wider">
-                Preview Controls
-              </h3>
-              
-              <div className="space-y-3 text-xs">
-                <div className="space-y-1">
-                  <Label className="text-[10px]">Pilih Template Undangan</Label>
-                  <select
-                    value={previewTemplateId}
-                    onChange={(e) => setPreviewTemplateId(e.target.value)}
-                    className="w-full text-xs px-3 py-2 rounded-md border border-input bg-background"
-                  >
-                    {templatesList.map(t => (
-                      <option key={t.id} value={t.id}>{t.name} ({t.thumbnail})</option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="space-y-1 pt-1">
-                  <Label className="text-[10px]">Viewport Simulator</Label>
-                  <div className="flex bg-muted border border-border p-1 rounded-full text-[10px] items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={() => setPreviewModePhone(true)}
-                      className={`px-3 py-1.5 rounded-full flex items-center justify-center gap-1 font-semibold transition cursor-pointer border-0 bg-transparent flex-1
-                        ${previewModePhone ? "bg-background text-foreground shadow-sm font-bold" : "text-muted-foreground hover:text-foreground"}`}
-                    >
-                      📱 Mobile
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setPreviewModePhone(false)}
-                      className={`px-3 py-1.5 rounded-full flex items-center justify-center gap-1 font-semibold transition cursor-pointer border-0 bg-transparent flex-1
-                        ${!previewModePhone ? "bg-background text-foreground shadow-sm font-bold" : "text-muted-foreground hover:text-foreground"}`}
-                    >
-                      💻 Desktop Web
-                    </button>
-                  </div>
-                </div>
-
-                <div className="space-y-2 pt-2">
-                  <Label className="text-[10px] block">Detil Warna & Font Aktif</Label>
-                  <div className="flex gap-1.5 items-center">
-                    <span className="h-5 w-5 rounded-full border shrink-0" style={{ backgroundColor: tmplPrimaryColor }} />
-                    <span className="h-5 w-5 rounded-full border shrink-0" style={{ backgroundColor: tmplAccentColor }} />
-                    <span className="font-mono text-[9px] text-muted-foreground font-semibold px-2 py-0.5 rounded bg-muted">
-                      {tmplFontHeading} / {tmplFontBody}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-border/60 text-[9px] text-muted-foreground leading-relaxed space-y-2">
-                  <p>
-                    💡 **Wedding Theme Simulator**: Di samping kanan adalah visualisasi render pratinjau dari template yang dipilih. Tema ini didesain floral putih elegan.
-                  </p>
-                  <p className="text-amber-600 font-semibold">
-                    {`🌐 Info Subdomain: Saat user mengakses link asli (contoh subdomain: adi-rara.${getBaseDomain()}), parser engine otomatis me-replace variabel data binding {{variable}} dengan data asli secara instan.`}
-                  </p>
-                </div>
-              </div>
+          <div className="max-w-2xl mx-auto space-y-4">
+            <div className="rounded-xl border border-border bg-card p-4">
+              <h3 className="font-display font-semibold">Pratinjau Warahmah • Burgundy</h3>
+              <p className="text-xs text-muted-foreground mt-2">Contoh data untuk melihat desain mobile aktif. RSVP dalam pratinjau tidak mengirim atau menyimpan data.</p>
             </div>
-
-            {/* Mobile / Desktop Simulator Frame (Col Span: 8) */}
-            <div className="lg:col-span-8 flex justify-center items-center py-2 bg-muted/20 border border-border/80 rounded-3xl p-4 overflow-hidden">
-              {previewModePhone ? (
-                <MobileFrame themeId={previewTemplateId} />
-              ) : (
-                /* Desktop Simulator Frame */
-                <div className="w-full h-[680px] rounded-[1.5rem] overflow-hidden border border-border bg-background shadow-2xl relative flex flex-col justify-between animate-scale-in">
-                  
-                  {/* Browser Window Header Control Bar */}
-                  <div className="bg-muted px-4 py-2 flex items-center gap-3 border-b border-border/85 shrink-0 select-none">
-                    <div className="flex gap-1.5">
-                      <span className="h-2.5 w-2.5 rounded-full bg-rose-500 block" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-amber-500 block" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 block" />
-                    </div>
-                    <div className="flex-1 bg-background text-[9px] text-muted-foreground px-3 py-1 rounded-lg border font-mono select-all flex items-center justify-between">
-                      <span>https://adi-rara.{getBaseDomain()}</span>
-                      <span className="text-emerald-600 font-bold">🔒 Secure Connection</span>
-                    </div>
-                  </div>
-
-                  {/* Desktop Header Menu */}
-                  <header className="h-12 px-6 border-b flex items-center justify-between select-none shrink-0 bg-background/95 backdrop-blur border-border">
-                    <div style={{ color: simTheme.primary }} className="font-display font-bold text-xs tracking-widest">
-                      ADI & RARA
-                    </div>
-                    <nav className="flex items-center gap-4 text-[10px] font-semibold">
-                      {[
-                        { tab: "Home", label: "Utama" },
-                        { tab: "Mempelai", label: "Mempelai" },
-                        { tab: "Undangan", label: "Acara" },
-                        { tab: "Map", label: "Peta" },
-                        { tab: "Cerita", label: "Kisah" },
-                        { tab: "Photo", label: "Galeri" },
-                        { tab: "Ucapan", label: "Ucapan" },
-                      ].map((item) => {
-                        const isActive = mobilePreviewTab === item.tab;
-                        return (
-                          <button
-                            key={item.tab}
-                            type="button"
-                            onClick={() => setMobilePreviewTab(item.tab)}
-                            style={{ color: isActive ? simTheme.primary : undefined }}
-                            className={`relative py-1 cursor-pointer border-0 bg-transparent transition font-semibold
-                              ${isActive ? "font-bold" : "text-muted-foreground hover:text-foreground"}`}
-                          >
-                            {item.label}
-                            {isActive && <span style={{ backgroundColor: simTheme.primary }} className="absolute bottom-0 inset-x-0 h-0.5 rounded-full" />}
-                          </button>
-                        );
-                      })}
-                    </nav>
-                  </header>
-
-                  {/* Desktop Content Frame */}
-                  <div className={`flex-1 overflow-y-auto p-6 ${simTheme.bg} ${simTheme.text} flex flex-col justify-center`}>
-                    
-                    {mobilePreviewTab === "Home" && (
-                      <div className="grid md:grid-cols-2 gap-6 items-center min-h-[300px] max-w-3xl mx-auto py-6 text-left animate-fade-in">
-                        <div className="space-y-3">
-                          <div style={{ color: simTheme.primary }} className="text-[9px] tracking-[0.3em] uppercase font-bold">THE WEDDING OF</div>
-                          <h1 style={{ color: simTheme.primary }} className={`text-4xl font-extrabold leading-tight ${simTheme.fontHead}`}>Adi Sumaryadi <br />& Siti Salamah</h1>
-                          <p className="text-[10px] text-muted-foreground leading-relaxed max-w-xs">
-                            Dengan memohon rahmat & ridho Allah SWT, kami mengundang Anda untuk merayakan pernikahan kami.
-                          </p>
-                          <div style={{ color: simTheme.primary }} className="text-xs font-bold pt-2">Senin, 31 Agustus 2026</div>
-                        </div>
-                        <div className="flex justify-center">
-                          <div style={{ borderColor: simTheme.primary + '33' }} className="rounded-2xl border bg-white/10 backdrop-blur-md p-6 text-center shadow-xl w-64 text-foreground animate-scale-in">
-                            <span className="text-3xl animate-bounce inline-block mb-2">{simTheme.emoji}</span>
-                            <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-semibold">Mulai Dalam</div>
-                            <div className="grid grid-cols-4 gap-1.5 mt-2">
-                              {[
-                                { v: "05", l: "Hari" },
-                                { v: "12", l: "Jam" },
-                                { v: "34", l: "Mnt" },
-                                { v: "12", l: "Dtk" },
-                              ].map((item, idx) => (
-                                <div key={idx} className="bg-black/10 rounded-lg p-1 text-center">
-                                  <div style={{ color: simTheme.primary }} className="text-xs font-black">{item.v}</div>
-                                  <div className="text-[6px] text-muted-foreground uppercase">{item.l}</div>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {mobilePreviewTab === "Mempelai" && (
-                      <div className="py-6 space-y-6 max-w-3xl mx-auto w-full animate-fade-in">
-                        <div className="text-center space-y-1">
-                          <h2 style={{ color: simTheme.primary }} className="font-display text-xl font-semibold">Kedua Mempelai</h2>
-                          <p className="text-[10px] text-muted-foreground">Maha suci Allah yang menciptakan makhluk-Nya berpasang-pasangan.</p>
-                        </div>
-                        <div className="grid md:grid-cols-2 gap-6 text-foreground">
-                          <div style={{ borderColor: simTheme.primary + '33' }} className="p-6 border rounded-2xl bg-white/80 shadow-sm flex flex-col items-center">
-                            <div style={{ backgroundColor: simTheme.primary }} className="h-14 w-14 rounded-full text-white flex items-center justify-center font-bold text-xl">A</div>
-                            <h3 style={{ color: simTheme.primary }} className="font-bold text-sm mt-3">Adi Sumaryadi</h3>
-                            <p className="text-[9px] text-muted-foreground mt-1 text-center">Putra tercinta dari:<br /><span className="font-semibold text-foreground">Sumarmo</span> & <span className="font-semibold text-foreground">Kantun</span></p>
-                          </div>
-                          <div style={{ borderColor: simTheme.primary + '33' }} className="p-6 border rounded-2xl bg-white/80 shadow-sm flex flex-col items-center">
-                            <div style={{ backgroundColor: simTheme.primary }} className="h-14 w-14 rounded-full text-white flex items-center justify-center font-bold text-xl">R</div>
-                            <h3 style={{ color: simTheme.primary }} className="font-bold text-sm mt-3">Siti Salamah Azzahra</h3>
-                            <p className="text-[9px] text-muted-foreground mt-1 text-center">Putri tercinta dari:<br /><span className="font-semibold text-foreground">Maman</span> & <span className="font-semibold text-foreground">Imas</span></p>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {mobilePreviewTab === "Undangan" && (
-                      <div className="py-6 space-y-6 max-w-2xl mx-auto w-full animate-fade-in">
-                        <div className="grid md:grid-cols-2 gap-6 text-foreground">
-                          <div style={{ borderColor: simTheme.primary + '33' }} className="p-6 border rounded-2xl bg-white shadow-sm space-y-3 text-left">
-                            <h3 style={{ color: simTheme.primary }} className="font-bold text-sm border-b pb-1.5 flex items-center gap-1.5">💍 Akad Nikah</h3>
-                            <div className="space-y-1.5 text-[10px] text-stone-600">
-                              <p>📅 <strong>Hari:</strong> Senin, 31 Agustus 2026</p>
-                              <p>🕒 <strong>Jam:</strong> 12:00 WIB - Selesai</p>
-                              <p>📍 <strong>Tempat:</strong> Aula Masjid ABRI Cimahi</p>
-                            </div>
-                          </div>
-                          <div style={{ borderColor: simTheme.primary + '33' }} className="p-6 border rounded-2xl bg-white shadow-sm space-y-3 text-left">
-                            <h3 style={{ color: simTheme.primary }} className="font-bold text-sm border-b pb-1.5 flex items-center gap-1.5">🥂 Resepsi</h3>
-                            <div className="space-y-1.5 text-[10px] text-stone-600">
-                              <p>📅 <strong>Hari:</strong> Senin, 31 Agustus 2026</p>
-                              <p>🕒 <strong>Jam:</strong> 12:00 WIB - Selesai</p>
-                              <p>📍 <strong>Tempat:</strong> Aula Masjid ABRI Cimahi</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {mobilePreviewTab === "Map" && (
-                      <div className="py-6 space-y-6 max-w-3xl mx-auto w-full animate-fade-in text-center text-foreground">
-                        <h2 style={{ color: simTheme.primary }} className="font-display text-xl font-semibold">Peta Lokasi</h2>
-                        <div className="grid md:grid-cols-12 gap-6 items-center text-left">
-                          <div className="md:col-span-5 space-y-3">
-                            <div style={{ borderColor: simTheme.primary + '33' }} className="p-4 border rounded-2xl bg-white/80">
-                              <h4 className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1">Alamat Acara</h4>
-                              <p className="text-xs font-semibold">Aula Masjid ABRI Cimahi</p>
-                              <p className="text-[9px] text-muted-foreground mt-0.5">Jalan Gatot Subroto Kota Cimahi</p>
-                            </div>
-                            <Button style={{ backgroundColor: simTheme.primary }} size="sm" className="w-full hover:opacity-90 text-white text-[10px] h-8 rounded-full">
-                              Buka Google Maps
-                            </Button>
-                          </div>
-                          <div className="md:col-span-7 font-semibold text-foreground">
-                            <div style={{ borderColor: simTheme.primary + '33' }} className="h-40 rounded-2xl bg-white/60 border flex flex-col items-center justify-center p-3">
-                              <MapPin style={{ color: simTheme.primary }} className="h-8 w-8 mb-2 animate-bounce" />
-                              <span className="text-[10px] text-muted-foreground">Interactive Map Preview Simulator</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {mobilePreviewTab === "Cerita" && (
-                      <div className="py-6 space-y-6 max-w-3xl mx-auto w-full animate-fade-in text-left text-foreground">
-                        <h2 style={{ color: simTheme.primary }} className="font-display text-xl font-semibold text-center mb-2">Kisah Cinta</h2>
-                        <div className="grid md:grid-cols-2 gap-6">
-                          <div style={{ borderColor: simTheme.primary + '33' }} className="p-4 border rounded-2xl bg-white/80">
-                            <h4 style={{ color: simTheme.primary }} className="font-bold text-xs">Pertama Kali Berjumpa</h4>
-                            <span className="text-[8px] text-muted-foreground">16 Oktober 2014</span>
-                            <p className="text-[10px] text-stone-600 mt-1 leading-relaxed">Pertama kali berjumpa di kampus saat orientasi mahasiswa baru.</p>
-                          </div>
-                          <div style={{ borderColor: simTheme.primary + '33' }} className="p-4 border rounded-2xl bg-white/80">
-                            <h4 style={{ color: simTheme.primary }} className="font-bold text-xs">Prosesi Lamaran</h4>
-                            <span className="text-[8px] text-muted-foreground">15 Maret 2015</span>
-                            <p className="text-[10px] text-stone-600 mt-1 leading-relaxed">Pertemuan formal kedua keluarga besar untuk menyatakan komitmen keseriusan.</p>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {mobilePreviewTab === "Photo" && (
-                      <div className="py-6 space-y-4 max-w-3xl mx-auto w-full animate-fade-in text-center text-foreground">
-                        <h2 style={{ color: simTheme.primary }} className="font-display text-xl font-semibold">Galeri Foto Kebahagiaan</h2>
-                        <div className="grid grid-cols-4 gap-2">
-                          {Array.from({ length: 8 }).map((_, i) => (
-                            <div key={i} className="aspect-video bg-stone-200 rounded-xl flex items-center justify-center text-[10px] text-muted-foreground font-semibold hover:bg-stone-300 transition">
-                              Foto {i + 1}
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {mobilePreviewTab === "Ucapan" && (
-                      <div className="py-6 space-y-6 max-w-3xl mx-auto w-full animate-fade-in text-left text-foreground">
-                        <h2 style={{ color: simTheme.primary }} className="font-display text-xl font-semibold text-center mb-2">Kirim Doa Restu</h2>
-                        <div className="grid md:grid-cols-12 gap-6 items-start">
-                          <div className="md:col-span-5 space-y-3">
-                            <div style={{ borderColor: simTheme.primary + '33' }} className="p-4 border rounded-2xl bg-white/80 space-y-3">
-                              <h4 className="text-[10px] font-bold text-stone-600">Form Doa Restu (Simulasi)</h4>
-                              <div className="space-y-2">
-                                <Input placeholder="Nama Lengkap" className="h-7 text-[10px]" disabled />
-                                <Textarea placeholder="Pesan ucapan restu..." rows={2} className="text-[10px]" disabled />
-                                <Button style={{ backgroundColor: simTheme.primary }} size="sm" className="w-full text-[9px] h-7 rounded-full text-white" disabled>
-                                  Kirim Doa
-                                </Button>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="md:col-span-7 space-y-2.5">
-                            <div className="p-3 bg-white border rounded-xl space-y-2">
-                              <div className="flex justify-between items-center">
-                                <div style={{ color: simTheme.primary }} className="text-[9px] font-bold">Tamu: Budi & Ani</div>
-                                <Badge className={simTheme.badge + " text-[8px] px-1 h-4 border-0"}>Teman</Badge>
-                              </div>
-                              <p className="text-[10px] text-stone-600 leading-relaxed italic">"Selamat menempuh hidup baru ya Rara & Adi! Semoga sakinah mawaddah warahmah."</p>
-                            </div>
-                            <div className="p-3 bg-white border rounded-xl space-y-2">
-                              <div className="flex justify-between items-center">
-                                <div style={{ color: simTheme.primary }} className="text-[9px] font-bold">Tamu: Yusuf Kuncoro</div>
-                                <Badge className={simTheme.badge + " text-[8px] px-1 h-4 border-0"}>Rekan</Badge>
-                              </div>
-                              <p className="text-[10px] text-stone-600 leading-relaxed italic">"Selamat ya, semoga berkah pernikahannya."</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                  </div>
-                </div>
-              )}
-
-            </div>
-
+            <MobileFrame themeId="t15" />
           </div>
         )}
 

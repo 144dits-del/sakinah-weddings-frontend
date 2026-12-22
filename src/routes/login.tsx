@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useState } from "react";
+import { getNextOnboardingPath } from "@/features/onboarding/services/onboardingService";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/login")({
   component: Login,
@@ -11,18 +13,17 @@ export const Route = createFileRoute("/login")({
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const [error, setError] = useState("");
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email.trim() === "dits144@gmail.com") {
-      localStorage.setItem("sakinah_user_email", email);
-      localStorage.setItem("sakinah_user_role", "admin");
-      window.location.href = "/admin";
-    } else {
-      localStorage.setItem("sakinah_user_email", email);
-      localStorage.setItem("sakinah_user_role", "user");
-      window.location.href = "/dashboard";
-    }
+    setError("");
+    try {
+      const { data, error: signInError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+      if (signInError || !data.user || !data.session) throw Error('Email atau kata sandi tidak valid.');
+      // The email key only finds pre-existing local drafts; payment ownership is auth.uid().
+      localStorage.setItem("sakinah_user_email", data.user.email || email.trim().toLowerCase());
+      window.location.href = getNextOnboardingPath(data.user.email || email.trim().toLowerCase());
+    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Tidak dapat masuk.'); }
   };
 
   return (
@@ -42,7 +43,7 @@ function Login() {
         <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-5">
           <div>
             <h1 className="font-display text-3xl font-bold">Masuk</h1>
-            <p className="text-sm text-muted-foreground mt-1">Masukkan email & kata sandi kamu</p>
+            <p className="text-sm text-muted-foreground mt-1">Masuk dengan akun terverifikasi. Draf undangan tetap tersimpan di browser ini.</p>
           </div>
           <div className="space-y-2">
             <Label>Email</Label>
@@ -55,23 +56,9 @@ function Login() {
               className="text-xs"
             />
           </div>
-          <div className="space-y-2">
-            <Label>Kata Sandi</Label>
-            <Input
-              type="password"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              className="text-xs"
-            />
-          </div>
-          <div className="flex justify-between text-xs">
-            <label className="flex items-center gap-2">
-              <input type="checkbox" className="rounded border-border text-gold focus:ring-gold" /> Ingat saya
-            </label>
-            <a className="text-gold hover:underline font-semibold" href="#">Lupa sandi?</a>
-          </div>
+
+          <div className="space-y-2"><Label htmlFor="login-password">Kata sandi</Label><Input id="login-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required /></div>
+          {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
           <Button type="submit" className="w-full bg-gold hover:bg-gold/90 text-primary-foreground font-semibold rounded-full h-10">
             Masuk
           </Button>

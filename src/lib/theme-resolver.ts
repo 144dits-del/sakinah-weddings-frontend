@@ -1,3 +1,5 @@
+import { ACTIVE_THEME } from "./active-theme.ts";
+
 export interface SectionConfig {
   type: string;
   variant?: string;
@@ -12,6 +14,20 @@ export interface ThemeConfig {
 }
 
 export const THEME_CONFIGS: Record<string, ThemeConfig> = {
+  "t15": {
+    id: "t15",
+    name: ACTIVE_THEME.name,
+    category: "klasik-elegan",
+    sections: [
+      { type: "cover", variant: "burgundy-envelope" },
+      { type: "opening-quote" },
+      { type: "couple-profile" },
+      { type: "event-detail" },
+      { type: "gallery" },
+      { type: "rsvp" },
+      { type: "footer" },
+    ],
+  },
   "t14": {
     id: "t14",
     name: "Naskah Janji",
@@ -126,12 +142,7 @@ export const THEME_CONFIGS: Record<string, ThemeConfig> = {
   },
 };
 
-export const resolveTheme = (themeId: string): ThemeConfig => {
-  const norm = (themeId || "t1").toLowerCase();
-  if (THEME_CONFIGS[norm]) {
-    return THEME_CONFIGS[norm];
-  }
-  
-  // Fallback to t1
-  return THEME_CONFIGS["t1"];
-};
+export const resolveTheme = (_themeId: string): ThemeConfig => ({
+  ...THEME_CONFIGS[ACTIVE_THEME.id],
+  name: ACTIVE_THEME.name,
+});

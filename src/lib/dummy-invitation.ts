@@ -1,4 +1,5 @@
 import { InvitationData } from "./types/invitation-data";
+import { getAllPhotosFlat } from "../features/media/services/albumService";
 
 export const defaultDummyInvitation: InvitationData = {
   meta: {
@@ -101,46 +102,57 @@ export const defaultDummyInvitation: InvitationData = {
 export const weddingToInvitation = (
   w: import("./dummy-data").WeddingData,
   themeId = "t1",
-): InvitationData => ({
-  meta: { slug: w.subdomain, theme: themeId, language: "id" },
-  couple: {
-    groom: {
-      fullName: w.groom.fullName,
-      nickname: w.groom.nickname,
-      parentInfo: `Putra dari ${[w.groom.father, w.groom.mother].filter(Boolean).join(" & ")}`,
+): InvitationData => {
+  const uploadedPhotos = getAllPhotosFlat(w.subdomain);
+  const baseInvitation: InvitationData = {
+    meta: { slug: w.subdomain, theme: themeId, language: "id" },
+    couple: {
+      groom: {
+        fullName: w.groom.fullName,
+        nickname: w.groom.nickname,
+        photoUrl: w.groom.photoUrl || "",
+        parentInfo: `Putra dari ${[w.groom.father, w.groom.mother].filter(Boolean).join(" & ")}`,
+      },
+      bride: {
+        fullName: w.bride.fullName,
+        nickname: w.bride.nickname,
+        photoUrl: w.bride.photoUrl || "",
+        parentInfo: `Putri dari ${[w.bride.father, w.bride.mother].filter(Boolean).join(" & ")}`,
+      },
     },
-    bride: {
-      fullName: w.bride.fullName,
-      nickname: w.bride.nickname,
-      parentInfo: `Putri dari ${[w.bride.father, w.bride.mother].filter(Boolean).join(" & ")}`,
-    },
-  },
-  cover: { coverImageUrl: "", greetingText: "The Wedding Of" },
-  openingQuote: defaultDummyInvitation.openingQuote,
-  events: [
-    {
-      label: "Akad Nikah",
-      date: w.akad.date,
-      timeStart: w.akad.start,
-      timeEnd: w.akad.end,
-      venueName: w.akad.venue,
-      venueAddress: w.akad.venue,
-      mapUrl: w.akad.maps,
-    },
-    {
-      label: "Resepsi",
-      date: w.resepsi.date,
-      timeStart: w.resepsi.start,
-      timeEnd: w.resepsi.end,
-      venueName: w.resepsi.venue,
-      venueAddress: w.resepsi.venue,
-      mapUrl: w.resepsi.maps,
-    },
-  ].filter((event) => event.date || event.venueName),
-  loveStory: [],
-  gallery: { images: [] },
-  rsvp: { enabled: true },
-  gift: { enabled: false, banks: [] },
-  guest: { name: "Tamu Undangan" },
-  music: { url: "/assets/audio/wedding-bgm.mp3", autoplayOnOpen: true },
-});
+    cover: { coverImageUrl: "", greetingText: "The Wedding Of" },
+    openingQuote: defaultDummyInvitation.openingQuote,
+    events: [
+      {
+        label: "Akad Nikah",
+        date: w.akad.date,
+        timeStart: w.akad.start,
+        timeEnd: w.akad.end,
+        venueName: w.akad.venue,
+        venueAddress: w.akad.venue,
+        mapUrl: w.akad.maps,
+      },
+      {
+        label: "Resepsi",
+        date: w.resepsi.date,
+        timeStart: w.resepsi.start,
+        timeEnd: w.resepsi.end,
+        venueName: w.resepsi.venue,
+        venueAddress: w.resepsi.venue,
+        mapUrl: w.resepsi.maps,
+      },
+    ].filter((event) => event.date || event.venueName),
+    loveStory: [],
+    gallery: { images: [] },
+    rsvp: { enabled: true },
+    gift: { enabled: false, banks: [] },
+    guest: { name: "Tamu Undangan" },
+    music: { url: "/assets/audio/wedding-bgm.mp3", autoplayOnOpen: true },
+  };
+
+  if (uploadedPhotos && uploadedPhotos.length > 0) {
+    baseInvitation.gallery = { images: uploadedPhotos };
+  }
+
+  return baseInvitation;
+};

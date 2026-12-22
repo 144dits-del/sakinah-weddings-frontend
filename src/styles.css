@@ -2,6 +2,7 @@
 @source "../src";
 @import "tw-animate-css";
 @import "./styles/theme-tokens.css";
+@import "./styles/burgundy-invitation.css";
 
 @custom-variant dark (&:is(.dark *));
 

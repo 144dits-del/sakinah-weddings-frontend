@@ -3,6 +3,7 @@ import { z } from "zod";
 import { useEffect, useState } from "react";
 import { MobileFrame } from "@/components/preview/MobileFrame";
 import { getWeddingBySubdomain, type WeddingData } from "@/lib/dummy-data";
+import { extrasForCurrentDraft } from "@/features/invitation/services/localInvitationPreview";
 
 export const Route = createFileRoute("/kepada/$guest")({
   validateSearch: (search) => z.object({
@@ -53,6 +54,6 @@ function KepadaGuest() {
   }
 
   const selectedTheme = localStorage.getItem(`sakinah_selected_template_${wedding.subdomain}`)
-    || localStorage.getItem("sakinah_selected_template") || "t1";
-  return <MobileFrame themeId={selectedTheme} weddingData={wedding} guestName={guestName} guestAddress={guestAddress} />;
+    || localStorage.getItem("sakinah_selected_template") || "t15";
+  return <MobileFrame themeId={selectedTheme} weddingData={wedding} extras={extrasForCurrentDraft(wedding)} guestName={guestName} guestAddress={guestAddress} />;
 }

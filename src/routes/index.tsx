@@ -4,6 +4,7 @@ import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { FloralCorner, FloralDivider, FloralSprig } from "@/components/site/Florals";
 import { packages, formatRupiah } from "@/lib/dummy-data";
+import { getNextOnboardingPath } from "@/features/onboarding/services/onboardingService";
 import { useState, useEffect } from "react";
 import {
   ArrowRight, Heart, Globe, Image as ImageIcon, Music, Gift, MessageCircle,
@@ -29,14 +30,11 @@ const UNS_COUPLE_3 = "https://images.unsplash.com/photo-1519225421980-715cb0215a
 const UNS_FLORAL_BG = "https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=1600&q=80";
 
 const TEMPLATES = [
-  { id: "t1", name: "Anggrek Putih", type: "Mawaddah", img: "https://images.unsplash.com/photo-1525772764200-be829a350797?auto=format&fit=crop&w=600&q=80" },
-  { id: "t2", name: "Mawar Champagne", type: "Mawaddah", img: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" },
-  { id: "t3", name: "Melati Klasik", type: "Sakinah", img: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=600&q=80" },
-  { id: "t4", name: "Sage Garden", type: "Mawaddah", img: "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=600&q=80" },
+  { id: "t15", name: "Warahmah • Burgundy", type: "Sakinah", img: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" },
 ];
 
 const features = [
-  { icon: Globe, title: "Subdomain Pribadi", desc: "namapasangan.sakinahweb.id eksklusif" },
+  { icon: Globe, title: "Draft Alamat Undangan", desc: "Pratinjau format sakinah.studio/nama-kalian (belum dipublikasikan)" },
   { icon: Users, title: "RSVP Tamu", desc: "Konfirmasi kehadiran otomatis" },
   { icon: ImageIcon, title: "Galeri Foto", desc: "Album kenangan tanpa batas" },
   { icon: Music, title: "Musik Latar", desc: "Lagu romantis pilihan kalian" },
@@ -61,7 +59,7 @@ const testimonials = [
 
 const faqs = [
   { q: "Berapa lama undangan saya aktif?", a: "Pada paket Mawaddah dan Warahmah, undangan aktif selamanya. Paket Sakinah aktif selama 1 bulan." },
-  { q: "Bisakah mengganti template setelah membuat?", a: "Tentu bisa, kapan saja melalui dashboard tanpa biaya tambahan." },
+  { q: "Bisakah mengganti template setelah membuat?", a: "Saat ini tersedia satu desain aktif: Warahmah • Burgundy. ID tema lama tetap membuka desain aktif pada undangan lama." },
   { q: "Apakah tersedia domain custom?", a: "Ya, paket Warahmah termasuk domain .com pribadi untuk undangan kalian." },
   { q: "Bagaimana metode pembayarannya?", a: "Kami menerima transfer bank, e-wallet (OVO, GoPay, Dana), dan QRIS." },
   { q: "Apakah ada batasan jumlah tamu?", a: "Tidak. Semua paket memberikan undangan dengan jumlah tamu unlimited." },
@@ -75,8 +73,14 @@ function Landing() {
   useEffect(() => {
     // Invitations have their own guest route; never infer one from 127.0.0.1.
     const isLocal = ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
-    if (localStorage.getItem("sakinah_user_email")) {
-      void navigate({ to: "/dashboard", search: { tab: "Dashboard" }, replace: true });
+    const email = localStorage.getItem("sakinah_user_email");
+    if (email) {
+      const next = getNextOnboardingPath(email);
+      if (next === "/dashboard") {
+        void navigate({ to: "/dashboard", search: { tab: "Dashboard" }, replace: true });
+      } else {
+        window.location.replace(next);
+      }
     } else if (isLocal) {
       void navigate({ to: "/login", replace: true });
     } else {

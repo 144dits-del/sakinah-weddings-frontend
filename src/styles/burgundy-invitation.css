@@ -1,0 +1,943 @@
+/* Original CSS ornamentation inspired by the reference's burgundy/ivory palette; no reference assets. */
+[data-theme="t15"] {
+  --color-bg: #551a29; --color-bg-alt: #39131e; --color-surface: #fff8ee;
+  --color-primary: #681e32; --color-secondary: #c7a979;
+  --color-text: #451d29; --color-text-muted: #805b62;
+  --font-display: "Cormorant Infant", "Playfair Display", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --radius-md: 8px; --radius-pill: 999px; --border-hairline: 1px solid #d8c2a5;
+  --shadow-card: 0 8px 30px #39131e22;
+}
+[data-theme="t15"] .burgundy-invitation { width: 100%; min-height: 100%; font-family: var(--font-body); overflow: hidden; }
+[data-theme="t15"] .burgundy-invitation h1, [data-theme="t15"] .burgundy-invitation h2, [data-theme="t15"] .burgundy-invitation h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.08; overflow-wrap: anywhere; }
+[data-theme="t15"] .burgundy-overline { letter-spacing: .22em; font-size: .64rem; font-weight: 700; line-height: 1.7; }
+[data-theme="t15"] .burgundy-cover { min-height: 100dvh; padding: 38px 18px 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: radial-gradient(ellipse at 50% 25%, #883448 0%, #521827 50%, #2f0f1b 100%); color: #fff5e7; position: relative; isolation: isolate; box-sizing: border-box; }
+[data-theme="t15"] .burgundy-cover::before { content: ""; position: absolute; inset: 12px; pointer-events: none; border: 1px solid rgba(217, 187, 142, 0.45); outline: 1px solid rgba(217, 187, 142, 0.2); outline-offset: -6px; border-radius: 4px; }
+[data-theme="t15"] .burgundy-intro::before { content: ""; position: absolute; inset: 14px; pointer-events: none; border: 1px solid #d9bb8e7d; outline: 1px solid #d9bb8e36; outline-offset: -8px; }
+[data-theme="t15"] .burgundy-pearls { font-family: Georgia, serif; font-size: .85rem; color: #f1dabe; letter-spacing: .7em; margin-bottom: 8px; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3); }
+[data-theme="t15"] .burgundy-cover h1 { font-size: clamp(2.8rem, 13vw, 4.4rem); max-width: 100%; margin: 10px 0 8px; display: flex; flex-direction: column; letter-spacing: 0.02em; }
+[data-theme="t15"] .burgundy-cover h1 span { font-style: italic; color: #e2bd99; font-size: .65em; line-height: .7; }
+[data-theme="t15"] .burgundy-date { font-family: var(--font-display); font-size: 1.15rem; letter-spacing: .06em; color: #ebd4bc; }
+[data-theme="t15"] .burgundy-envelope { width: min(100%, 320px); min-height: 270px; position: relative; margin: 22px auto 18px; background: linear-gradient(165deg, #dfc09f 0%, #ca9f77 100%); padding: 8px; border-radius: 6px; box-shadow: 0 20px 42px -10px rgba(25, 6, 13, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.2); }
+[data-theme="t15"] .burgundy-envelope::before, [data-theme="t15"] .burgundy-envelope::after { content: ""; position: absolute; bottom: 0; width: 0; height: 0; border-style: solid; z-index: 1; pointer-events: none; }
+[data-theme="t15"] .burgundy-envelope::before { left: 0; border-width: 125px 0 0 152px; border-color: transparent transparent transparent #ebd1ae; }
+[data-theme="t15"] .burgundy-envelope::after { right: 0; border-width: 125px 152px 0 0; border-color: transparent #dec09b transparent transparent; }
+[data-theme="t15"] .burgundy-envelope__flap { position: absolute; top: 0; left: 0; right: 0; height: 115px; background: linear-gradient(180deg, #f3dfc2 0%, #e6caa6 100%); clip-path: polygon(0 0,100% 0,50% 100%); z-index: 2; pointer-events: none; filter: drop-shadow(0 4px 6px rgba(45, 12, 22, 0.25)); }
+[data-theme="t15"] .burgundy-letter { background: #fffdfa; color: #55202d; min-height: 250px; border-radius: 4px; padding: 102px 16px 18px; display: flex; flex-direction: column; gap: 5px; align-items: center; font-size: .74rem; line-height: 1.35; border: 1px solid #ebd7bf; box-shadow: inset 0 0 0 3px rgba(223, 192, 159, 0.2); }
+[data-theme="t15"] .burgundy-letter p { letter-spacing: .2em; font-size: .58rem; font-weight: 700; color: #8c3046; }
+[data-theme="t15"] .burgundy-letter strong { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; color: #55202d; margin-bottom: 2px; overflow-wrap: anywhere; }
+[data-theme="t15"] .burgundy-letter span { font-size: .7rem; color: #7b4f5a; }
+[data-theme="t15"] .burgundy-letter b { font-family: var(--font-display); font-weight: 600; font-size: 1.18rem; color: #55202d; overflow-wrap: anywhere; background: #fbf2e5; padding: 3px 14px; border-radius: 999px; border: 1px solid #ebd4bc; }
+[data-theme="t15"] .burgundy-letter small { font-size: .72rem; color: #7b4f5a; }
+[data-theme="t15"] .burgundy-seal { position: absolute; top: 54px; left: calc(50% - 27px); z-index: 3; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #a63850 0%, #752236 55%, #46111f 100%); color: #f3ddc3; border: 2px solid rgba(235, 203, 169, 0.7); box-shadow: 0 6px 18px rgba(25, 6, 13, 0.6), inset 0 2px 3px rgba(255, 255, 255, 0.35), inset 0 -3px 4px rgba(0, 0, 0, 0.45); font: 1.6rem Georgia, serif; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
+[data-theme="t15"] .burgundy-action { min-height: 46px; padding: 12px 34px; color: #4b1926; background: linear-gradient(135deg, #fcedd8 0%, #dfc3a2 100%); border: 1px solid #fae8d4; border-radius: 999px; font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; position: relative; box-shadow: 0 8px 24px rgba(35, 8, 17, 0.45), 0 0 0 1px rgba(223, 195, 162, 0.35); transition: transform .2s ease, box-shadow .2s ease; display: inline-flex; align-items: center; gap: 8px; }
+[data-theme="t15"] .burgundy-action:hover { transform: translateY(-1px) scale(1.02); box-shadow: 0 12px 28px rgba(35, 8, 17, 0.55), 0 0 0 2px rgba(240, 215, 185, 0.5); }
+[data-theme="t15"] .burgundy-action:active { transform: translateY(1px) scale(0.98); }
+[data-theme="t15"] .burgundy-cover__foot { font: italic .95rem var(--font-display); color: #ebd4bc; margin-top: 16px; }
+[data-theme="t15"] .burgundy-story { background: #fff8ee; color: #4b2931; }
+[data-theme="t15"] .burgundy-panel { padding: 65px 23px; text-align: center; position: relative; }
+[data-theme="t15"] .burgundy-panel__inner { max-width: 550px; margin: auto; position: relative; }
+[data-theme="t15"] .burgundy-panel h2 { font-size: clamp(2.9rem, 12vw, 4.4rem); margin: 14px 0 30px; }
+[data-theme="t15"] .burgundy-panel h3 { font-size: 2rem; margin: 9px 0; }
+[data-theme="t15"] .burgundy-panel p { line-height: 1.65; }
+[data-theme="t15"] .burgundy-intro { color: #fff5e7; min-height: 88dvh; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 30%, #793149, #451725 72%); }
+[data-theme="t15"] .burgundy-intro h2 { font-size: clamp(3.6rem, 15vw, 5rem); }
+[data-theme="t15"] .burgundy-ornament { font: 1.6rem Georgia,serif; color: #c8a67d; }
+[data-theme="t15"] .burgundy-intro__copy { margin: 35px auto; max-width: 30ch; font-size: .92rem; }
+[data-theme="t15"] blockquote { border-top: 1px solid #d8bd9d88; padding-top: 24px; font: italic 1.25rem/1.4 var(--font-display); }
+[data-theme="t15"] blockquote cite { display: block; font: normal .7rem var(--font-body); margin-top: 12px; letter-spacing: .13em; }
+[data-theme="t15"] .burgundy-couple { background: #f6e9d7; }
+[data-theme="t15"] .burgundy-person { padding: 25px 0; }
+[data-theme="t15"] .burgundy-person img, [data-theme="t15"] .burgundy-person__placeholder { width: 190px; height: 236px; object-fit: cover; margin: 0 auto 23px; border: 9px solid #fffaf1; outline: 1px solid #bb956d; box-shadow: 0 10px 30px #672d3a29; }
+[data-theme="t15"] .burgundy-person__placeholder { display: grid; place-items: center; font: 3rem Georgia,serif; background: #e0c5a5; color: #75384a; }
+[data-theme="t15"] .burgundy-person p:last-child { max-width: 31ch; margin: 0 auto; font-size: .8rem; }
+[data-theme="t15"] .burgundy-ampersand { font: italic 3rem var(--font-display); color: #9d6d75; }
+[data-theme="t15"] .burgundy-events { min-height: 850px; background: radial-gradient(circle at 50% 15%, #5d1f30 0%, #431724 60%, #2f0f1a 100%); color: #fff6e9; padding-bottom: 100px; }
+[data-theme="t15"] .burgundy-event { background: #fffdf9; color: #522735; border: 1px solid #e0c8ad; border-radius: 20px; margin: 24px auto; padding: 30px 22px; box-shadow: 0 14px 34px -10px rgba(45, 12, 22, 0.22); text-align: center; }
+[data-theme="t15"] .burgundy-event h3 { font-family: var(--font-display); font-size: 1.85rem; font-weight: 600; color: #521c2c; margin: 10px 0 14px; }
+[data-theme="t15"] .burgundy-event strong { display: inline-block; font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; color: #6e2034; }
+[data-theme="t15"] .burgundy-event p { font-size: .84rem; line-height: 1.6; color: #633644; overflow-wrap: anywhere; }
+[data-theme="t15"] .burgundy-event__rule { width: 50px; height: 1px; margin: 18px auto; background: #d4b58a; }
+[data-theme="t15"] .burgundy-event a { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; padding: 10px 24px; border-radius: 999px; background: #6e1e33; color: #fff8ee; border: 1px solid #8e2b46; font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-decoration: none; box-shadow: 0 4px 14px rgba(110, 30, 51, 0.28); margin-top: 14px; transition: all .2s ease; }
+[data-theme="t15"] .burgundy-event a:hover { background: #83253e; transform: translateY(-1px); }
+[data-theme="t15"] .burgundy-map-toggle { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; padding: 10px 22px; border-radius: 999px; background: transparent; color: #6e1e33; border: 1.5px solid #dfc7ab; font-size: .78rem; font-weight: 600; cursor: pointer; margin: 10px auto 0; transition: all .2s ease; }
+[data-theme="t15"] .burgundy-map-toggle:hover { background: #faf0e3; border-color: #caa480; }
+[data-theme="t15"] .burgundy-map { width: 100%; min-height: 220px; margin-top: 16px; border-radius: 14px; border: 1px solid #dfc7ab; }
+[data-theme="t15"] .burgundy-gallery { min-height: 850px; background: #faf2e6; color: #623447; padding-bottom: 100px; }
+[data-theme="t15"] .burgundy-gallery-empty { border-radius: 20px; border: 1.5px dashed #d5b897; background: #fffdf9; padding: 42px 24px; text-align: center; margin: 28px auto; box-shadow: 0 10px 28px -8px rgba(74, 29, 45, 0.12); }
+[data-theme="t15"] .burgundy-gallery-empty__icon { font: 1.5rem Georgia, serif; color: #b88a5c; margin-bottom: 12px; letter-spacing: .2em; }
+[data-theme="t15"] .burgundy-gallery-empty h3 { font-family: var(--font-display); font-size: 1.45rem; color: #521c2c; font-weight: 600; margin-bottom: 8px; }
+[data-theme="t15"] .burgundy-gallery-empty p { font-size: .84rem; color: #7a5563; line-height: 1.6; max-width: 28ch; margin: 0 auto; }
+[data-theme="t15"] .burgundy-gallery-empty__notice { display: inline-block; margin-top: 16px; font-size: .72rem; font-weight: 600; color: #683d4b; padding: 4px 14px; background: #fbf1e4; border-radius: 999px; border: 1px solid #d9bb9b; letter-spacing: .04em; }
+[data-theme="t15"] .burgundy-gallery__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+[data-theme="t15"] .burgundy-gallery__grid button { border: 4px solid #fffdfa; border-radius: 14px; background: #ead6bf; cursor: pointer; padding: 0; aspect-ratio: 1; overflow: hidden; box-shadow: 0 6px 18px rgba(50, 14, 25, 0.14); transition: transform .2s ease; }
+[data-theme="t15"] .burgundy-gallery__grid button:hover { transform: scale(1.02); }
+[data-theme="t15"] .burgundy-gallery__grid img { width: 100%; height: 100%; object-fit: cover; }
+[data-theme="t15"] .burgundy-rsvp { min-height: 850px; background: #faf2e6; color: #623447; padding-bottom: 100px; }
+[data-theme="t15"] .burgundy-rsvp .theme-card { text-align: left; box-shadow: none; }
+[data-theme="t15"] .burgundy-rsvp .theme-btn-primary { border-radius: 4px; }
+[data-theme="t15"] .burgundy-rsvp-preview-box { margin-top: 18px; }
+[data-theme="t15"] .burgundy-rsvp-mockup { background: #fffdfa; border: 1px solid #e0c8ad; border-radius: 20px; padding: 24px 20px; margin-top: 20px; box-shadow: 0 12px 30px -8px rgba(74, 29, 45, 0.12); text-align: left; }
+[data-theme="t15"] .burgundy-rsvp-mockup__header { text-align: center; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px dashed #e2cbaf; color: #8c3046; }
+[data-theme="t15"] .burgundy-rsvp-mockup__field { margin-bottom: 14px; }
+[data-theme="t15"] .burgundy-rsvp-mockup__field label { display: block; font-size: .74rem; font-weight: 600; color: #6b2a3c; margin-bottom: 5px; }
+[data-theme="t15"] .burgundy-rsvp-mockup__input, [data-theme="t15"] .burgundy-rsvp-mockup__textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #dfc7ab; background: #ffffff; color: #35121f; font-size: .84rem; font-family: inherit; box-sizing: border-box; -webkit-user-select: text !important; user-select: text !important; touch-action: manipulation; transition: border-color .2s, box-shadow .2s; }
+[data-theme="t15"] .burgundy-rsvp-mockup__input:focus, [data-theme="t15"] .burgundy-rsvp-mockup__textarea:focus { outline: none; border-color: #8c3046; box-shadow: 0 0 0 3px rgba(140, 48, 70, 0.15); background: #ffffff; }
+[data-theme="t15"] .burgundy-rsvp-mockup__textarea { min-height: 72px; color: #441724; resize: vertical; line-height: 1.45; }
+[data-theme="t15"] .burgundy-rsvp-mockup__options { display: flex; gap: 8px; }
+[data-theme="t15"] .burgundy-rsvp-mockup__options button, [data-theme="t15"] .burgundy-rsvp-mockup__options span { flex: 1; text-align: center; padding: 9px 12px; border-radius: 999px; border: 1px solid #dfc7ab; font-size: .78rem; font-weight: 600; background: #faf6f0; color: #7b4f5a; cursor: pointer; transition: all .2s; }
+[data-theme="t15"] .burgundy-rsvp-mockup__options button.is-selected, [data-theme="t15"] .burgundy-rsvp-mockup__options span.is-selected { background: #6e1e33; color: #fff8ee; border-color: #6e1e33; box-shadow: 0 2px 8px rgba(110, 30, 51, 0.25); }
+[data-theme="t15"] .burgundy-rsvp-mockup__btn { width: 100%; margin-top: 16px; padding: 12px; border-radius: 999px; background: #8e3248; color: #fff8ee; border: none; font-size: .82rem; font-weight: 600; letter-spacing: .05em; cursor: pointer; transition: all .2s ease; box-shadow: 0 4px 14px rgba(142, 50, 72, 0.25); }
+[data-theme="t15"] .burgundy-rsvp-mockup__btn:hover { background: #762438; transform: translateY(-1px); }
+[data-theme="t15"] .burgundy-rsvp-mockup__btn:active { transform: scale(0.98); }
+[data-theme="t15"] .burgundy-rsvp-success { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: rgba(58, 82, 67, 0.1); border: 1px solid rgba(58, 82, 67, 0.3); color: #2e4436; font-size: .78rem; display: flex; align-items: center; gap: 8px; }
+
+[data-theme="t15"] .burgundy-wall { margin-top: 26px; text-align: left; }
+[data-theme="t15"] .burgundy-wall__title { font-size: .95rem; font-family: var(--font-display, Georgia, serif); font-weight: 700; color: #5a1e2f; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+[data-theme="t15"] .burgundy-wall__feed { display: flex; flex-direction: column; gap: 10px; max-height: 380px; overflow-y: auto; padding-right: 4px; }
+[data-theme="t15"] .burgundy-wall__card { background: #ffffff; border: 1px solid #ebd9c8; border-radius: 14px; padding: 12px 14px; box-shadow: 0 4px 12px rgba(70, 20, 35, 0.05); }
+[data-theme="t15"] .burgundy-wall__header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+[data-theme="t15"] .burgundy-wall__name { font-weight: 700; font-size: .8rem; color: #5a1e2f; }
+[data-theme="t15"] .burgundy-wall__meta { display: flex; align-items: center; gap: 6px; }
+[data-theme="t15"] .burgundy-wall__status { font-size: .65rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(58, 82, 67, 0.12); color: #3a5243; }
+[data-theme="t15"] .burgundy-wall__status.is-absent { background: rgba(140, 48, 70, 0.1); color: #8c3046; }
+[data-theme="t15"] .burgundy-wall__time { font-size: .65rem; color: #9c7b86; }
+[data-theme="t15"] .burgundy-wall__text { font-size: .78rem; color: #4a3038; line-height: 1.45; margin: 0; font-style: italic; }
+[data-theme="t15"] .burgundy-story-item { border-top: 1px solid #c9a57e; padding: 22px 0; }
+[data-theme="t15"] .burgundy-footer { background: #39131e; color: #fff6e9; padding: 70px 22px; }
+[data-theme="t15"] .burgundy-footer h2 { margin: 18px 0; }
+[data-theme="t15"] .burgundy-footer small { letter-spacing: .15em; color: #dec2a2; }
+[data-theme="t15"] .burgundy-lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(18, 7, 10, 0.88); backdrop-filter: blur(8px); display: grid; place-items: center; padding: 20px; }
+[data-theme="t15"] .burgundy-lightbox div { position: relative; max-width: min(90vw, 600px); }
+[data-theme="t15"] .burgundy-lightbox img { max-height: 80dvh; max-width: 100%; object-fit: contain; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6); }
+[data-theme="t15"] .burgundy-lightbox button { position: absolute; top: -46px; right: 0; color: white; font-size: 2rem; min-width: 44px; min-height: 44px; background: transparent; border: none; cursor: pointer; }
+[data-theme="t15"] .burgundy-action:focus-visible, [data-theme="t15"] a:focus-visible, [data-theme="t15"] button:focus-visible { outline: 3px solid #c99b69; outline-offset: 3px; }
+[data-theme="t15"] .burgundy-nav-home { min-height: 780px; background: radial-gradient(circle at 50% 20%, #632032 0%, #4a1d2d 55%, #35121f 100%); color: #faf2e6; padding: 46px 24px 96px; }
+[data-theme="t15"] .burgundy-nav-home h2 { font-size: clamp(3rem, 14vw, 4.6rem); margin: 18px 0 24px; color: #fff6eb; }
+[data-theme="t15"] .burgundy-nav-home h2 span { display: block; font-style: italic; font-size: .62em; color: #e5ccb0; }
+[data-theme="t15"] .burgundy-nav-portrait { width: min(230px, 75%); height: 295px; margin: 0 auto 24px; border-radius: 120px 120px 8px 8px; border: 1px solid #d4b58a; outline: 1px solid rgba(212, 181, 138, 0.4); outline-offset: -5px; background: radial-gradient(circle at 50% 35%, #76293c 0%, #441724 100%); display: grid; place-items: center; overflow: hidden; color: #faf2e6; box-shadow: 0 12px 30px rgba(35, 10, 18, 0.35); }
+[data-theme="t15"] .burgundy-nav-portrait img { width: 100%; height: 100%; object-fit: cover; }
+[data-theme="t15"] .burgundy-portrait-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; font: 700 .68rem Georgia, serif; letter-spacing: .2em; color: #ebd4bc; }
+[data-theme="t15"] .burgundy-portrait-empty__icon { font-size: 2rem; color: #d4b58a; }
+[data-theme="t15"] .burgundy-nav-home p:not(.burgundy-overline) { max-width: 32ch; margin: 16px auto; font-size: .88rem; color: #ebdcd0; }
+[data-theme="t15"] .burgundy-empty { margin: 20px auto; padding: 20px 18px; border-radius: 14px; border: 1px solid #dfc7ab; background: #fffdfa; color: #623447; font-size: .84rem; line-height: 1.6; box-shadow: 0 6px 20px rgba(50, 14, 25, 0.08); }
+[data-theme="t15"] .burgundy-bottom-nav { flex: none; height: calc(66px + env(safe-area-inset-bottom)); padding: 6px 8px env(safe-area-inset-bottom); display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; border-top: 1px solid rgba(199, 169, 121, 0.35); background: rgba(250, 242, 230, 0.96); backdrop-filter: blur(10px); z-index: 30; }
+[data-theme="t15"] .burgundy-bottom-nav button { display: flex; flex-direction: column; gap: 3px; align-items: center; justify-content: center; min-height: 50px; color: #754856; font: 600 .74rem var(--font-body); border-radius: 16px; cursor: pointer; transition: all .2s ease; border: none; background: transparent; }
+[data-theme="t15"] .burgundy-bottom-nav button.is-active { background: #521c2c; color: #faf2e6; box-shadow: 0 4px 12px rgba(82, 28, 44, 0.28); }
+[data-theme="t15"] .burgundy-countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 22px auto 0; max-width: 320px; }
+[data-theme="t15"] .burgundy-countdown div { border: 1px solid rgba(212, 181, 138, 0.45); border-radius: 12px; padding: 10px 4px; background: rgba(255, 247, 238, 0.08); box-shadow: 0 4px 12px rgba(35, 10, 18, 0.25); backdrop-filter: blur(4px); }
+[data-theme="t15"] .burgundy-countdown strong { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.7rem; line-height: 1.1; color: #fff3e3; }
+[data-theme="t15"] .burgundy-countdown span { font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; color: #e5ccb0; }
+[data-theme="t15"] .burgundy-countdown p { grid-column: 1 / -1; font-family: var(--font-display); font-size: 1.25rem; font-style: italic; color: #f7eedf; background: rgba(255, 248, 238, 0.08); border: 1px solid rgba(212, 181, 138, 0.35); border-radius: 999px; padding: 10px 20px; margin: 4px auto 0; }
+[data-theme="t15"] .burgundy-cover-slides { width: min(100%, 320px); margin-top: 20px; position: relative; z-index: 1; border: 1px solid #ddbd91; padding: 5px; background: #fff8ee14; border-radius: 8px; }
+[data-theme="t15"] .burgundy-cover-slides img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
+[data-theme="t15"] .burgundy-slide-controls { display: flex; align-items: center; justify-content: space-between; font-size: .75rem; }
+[data-theme="t15"] .burgundy-slide-controls button { min-width: 44px; min-height: 40px; color: #fff8ee; font: 1.7rem Georgia,serif; background: transparent; border: none; cursor: pointer; }
+[data-theme="t15"] .burgundy-videos { margin-top: 45px; }
+[data-theme="t15"] .burgundy-video { margin: 18px 0; }
+[data-theme="t15"] .burgundy-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; border: 0; background: #39131e; }
+[data-theme="t15"] .burgundy-video button { min-height: 42px; padding: 9px 20px; border-radius: 999px; border: 1px solid #873a4c; color: #6b2a3c; background: transparent; font-size: .78rem; cursor: pointer; margin: 10px auto; transition: all .2s; }
+[data-theme="t15"] .burgundy-gift { background: #fbf2e5; overflow-wrap: anywhere; padding-bottom: 110px; }
+[data-theme="t15"] .burgundy-gift__intro { max-width: 32ch; margin: 0 auto 24px; font-size: .86rem; color: #6e434f; line-height: 1.6; }
+[data-theme="t15"] .burgundy-gift__cards { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+[data-theme="t15"] .burgundy-bank-card { background: #fffdfa; border: 1px solid #dfc7ab; border-radius: 18px; padding: 20px 22px; box-shadow: 0 10px 26px -8px rgba(74, 29, 45, 0.12); text-align: left; }
+[data-theme="t15"] .burgundy-bank-card__header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+[data-theme="t15"] .burgundy-bank-card__name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; color: #55202d; flex: 1; min-width: 0; }
+[data-theme="t15"] .burgundy-copy-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 14px; background: #6e1e33; color: #fff8ee; font-size: .74rem; font-weight: 600; border-radius: 999px; cursor: pointer; border: none; white-space: nowrap; flex-shrink: 0; transition: all .2s ease; box-shadow: 0 3px 10px rgba(110, 30, 51, 0.25); }
+[data-theme="t15"] .burgundy-copy-btn:hover { background: #84263e; transform: translateY(-1px); }
+[data-theme="t15"] .burgundy-copy-btn:active { transform: translateY(1px); }
+[data-theme="t15"] .burgundy-bank-card__number { font-family: monospace; font-size: 1.25rem; font-weight: 700; color: #6e2034; letter-spacing: .08em; margin: 4px 0 2px; }
+[data-theme="t15"] .burgundy-bank-card__holder { font-size: .78rem; color: #7b4f5a; }
+[data-theme="t15"] .burgundy-gift__instructions { white-space: pre-wrap; margin-top: 20px; font-size: .84rem; color: #6e434f; }
+[data-theme="t15"] .burgundy-gift__qris { width: min(100%, 260px); height: auto; margin: 22px auto; padding: 10px; background: #fff; border-radius: 14px; border: 1px solid #c9a57e; box-shadow: 0 8px 24px rgba(60, 20, 30, 0.1); }
+@media (prefers-reduced-motion: reduce) { [data-theme="t15"] *, [data-theme="t15"] *::before, [data-theme="t15"] *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* ==========================================================================
+   GEN-Z AESTHETIC SKIN OVERRIDES & COMPONENTS
+   Palette: Matcha Sage & Warm Oat / Film & Polaroid / Cassette Vibe
+   ========================================================================== */
+
+/* 1. Cover Envelope & Backgrounds in Gen-Z Mode */
+[data-theme="t15"].is-genz .burgundy-cover,
+[data-theme="t15"] .is-genz.burgundy-cover,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-cover,
+.is-genz .burgundy-cover {
+  background: radial-gradient(ellipse at 50% 20%, #3a5243 0%, #25382c 50%, #17241c 100%) !important;
+  color: #f7faf7 !important;
+}
+
+[data-theme="t15"].is-genz .burgundy-cover::before,
+[data-theme="t15"] .is-genz.burgundy-cover::before,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-cover::before,
+.is-genz .burgundy-cover::before {
+  border-color: rgba(181, 201, 154, 0.45) !important;
+  outline-color: rgba(181, 201, 154, 0.2) !important;
+}
+
+[data-theme="t15"].is-genz .burgundy-pearls,
+[data-theme="t15"] .is-genz .burgundy-pearls,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-pearls,
+.is-genz .burgundy-pearls {
+  color: #b5c99a !important;
+}
+
+[data-theme="t15"].is-genz .burgundy-envelope,
+[data-theme="t15"] .is-genz .burgundy-envelope,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-envelope,
+.is-genz .burgundy-envelope {
+  background: linear-gradient(165deg, #d8e2dc 0%, #b8c8be 100%) !important;
+  box-shadow: 0 20px 42px -10px rgba(18, 30, 23, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.3) !important;
+}
+
+[data-theme="t15"].is-genz .burgundy-envelope::before,
+[data-theme="t15"] .is-genz .burgundy-envelope::before,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-envelope::before,
+.is-genz .burgundy-envelope::before {
+  border-color: transparent transparent transparent #cad8cf !important;
+}
+
+[data-theme="t15"].is-genz .burgundy-envelope::after,
+[data-theme="t15"] .is-genz .burgundy-envelope::after,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-envelope::after,
+.is-genz .burgundy-envelope::after {
+  border-color: transparent #b9cbc0 transparent transparent !important;
+}
+
+[data-theme="t15"].is-genz .burgundy-envelope__flap,
+[data-theme="t15"] .is-genz .burgundy-envelope__flap,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-envelope__flap,
+.is-genz .burgundy-envelope__flap {
+  background: linear-gradient(180deg, #e4ece7 0%, #cfded5 100%) !important;
+  filter: drop-shadow(0 4px 6px rgba(23, 36, 28, 0.25)) !important;
+}
+
+[data-theme="t15"].is-genz .burgundy-letter,
+[data-theme="t15"] .is-genz .burgundy-letter,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-letter,
+.is-genz .burgundy-letter {
+  background: #ffffff !important;
+  color: #283618 !important;
+  border-color: #d2ded5 !important;
+}
+
+[data-theme="t15"].is-genz .burgundy-letter p,
+[data-theme="t15"] .is-genz .burgundy-letter p,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-letter p,
+.is-genz .burgundy-letter p {
+  color: #3d5a45 !important;
+}
+
+[data-theme="t15"].is-genz .burgundy-letter b,
+[data-theme="t15"] .is-genz .burgundy-letter b,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-letter b,
+.is-genz .burgundy-letter b {
+  background: #f1f6f2 !important;
+  color: #283618 !important;
+  border-color: #b8ccbe !important;
+}
+
+[data-theme="t15"].is-genz .burgundy-seal,
+[data-theme="t15"] .is-genz .burgundy-seal,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-seal,
+.is-genz .burgundy-seal {
+  background: radial-gradient(circle at 35% 35%, #4a7c59 0%, #31573c 55%, #1e3826 100%) !important;
+  color: #fefae0 !important;
+  border-color: rgba(181, 201, 154, 0.8) !important;
+  box-shadow: 0 6px 18px rgba(18, 30, 23, 0.6), inset 0 2px 3px rgba(255, 255, 255, 0.35) !important;
+}
+
+[data-theme="t15"].is-genz .burgundy-action,
+[data-theme="t15"] .is-genz .burgundy-action,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-action,
+.is-genz .burgundy-action {
+  color: #1b4332 !important;
+  background: linear-gradient(135deg, #fefae0 0%, #b5c99a 100%) !important;
+  border-color: #d8f3dc !important;
+  box-shadow: 0 8px 24px rgba(18, 30, 23, 0.45) !important;
+}
+
+/* 2. Story Panels & Tabs in Gen-Z Mode */
+[data-theme="t15"].is-genz .burgundy-story,
+[data-theme="t15"] .is-genz.burgundy-story,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-story,
+.is-genz.burgundy-story {
+  background: #f7f9f7 !important;
+  color: #283618 !important;
+}
+
+[data-theme="t15"].is-genz .burgundy-nav-home,
+[data-theme="t15"] .is-genz .burgundy-nav-home,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-nav-home,
+.is-genz .burgundy-nav-home {
+  background: radial-gradient(circle at 50% 20%, #3d5846 0%, #2a3e31 55%, #1a271f 100%) !important;
+  color: #f7faf7 !important;
+  padding-bottom: 128px !important;
+}
+
+[data-theme="t15"].is-genz .burgundy-intro,
+[data-theme="t15"] .is-genz .burgundy-intro,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-intro,
+.is-genz .burgundy-intro {
+  background: radial-gradient(ellipse at 50% 30%, #466551 0%, #25392d 72%) !important;
+  color: #f7faf7 !important;
+}
+
+[data-theme="t15"].is-genz .burgundy-couple,
+[data-theme="t15"] .is-genz .burgundy-couple,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-couple,
+.is-genz .burgundy-couple {
+  background: #edf3ee !important;
+}
+
+[data-theme="t15"].is-genz .burgundy-events,
+[data-theme="t15"] .is-genz .burgundy-events,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-events,
+.is-genz .burgundy-events {
+  background: radial-gradient(circle at 50% 15%, #354e3e 0%, #26382c 60%, #18231c 100%) !important;
+  color: #f7faf7 !important;
+}
+
+[data-theme="t15"].is-genz .burgundy-gallery,
+[data-theme="t15"] .is-genz .burgundy-gallery,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-gallery,
+.is-genz .burgundy-gallery {
+  background: #edf3ee !important;
+  color: #283618 !important;
+}
+
+[data-theme="t15"].is-genz .burgundy-rsvp,
+[data-theme="t15"] .is-genz .burgundy-rsvp,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-rsvp,
+.is-genz .burgundy-rsvp {
+  background: #edf3ee !important;
+  color: #283618 !important;
+}
+
+[data-theme="t15"].is-genz .burgundy-gift,
+[data-theme="t15"] .is-genz .burgundy-gift,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-gift,
+.is-genz .burgundy-gift {
+  background: #e4eee6 !important;
+}
+
+[data-theme="t15"].is-genz .burgundy-footer,
+[data-theme="t15"] .is-genz .burgundy-footer,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-footer,
+.is-genz .burgundy-footer {
+  background: #1c2b21 !important;
+  color: #f7faf7 !important;
+}
+
+[data-theme="t15"].is-genz .burgundy-event a,
+[data-theme="t15"] .is-genz .burgundy-event a,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-event a,
+.is-genz .burgundy-event a {
+  background: #31573c !important;
+  border-color: #437351 !important;
+  box-shadow: 0 4px 14px rgba(49, 87, 60, 0.3) !important;
+}
+
+[data-theme="t15"].is-genz .burgundy-copy-btn,
+[data-theme="t15"] .is-genz .burgundy-copy-btn,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-copy-btn,
+.is-genz .burgundy-copy-btn {
+  background: #31573c !important;
+  box-shadow: 0 3px 10px rgba(49, 87, 60, 0.25) !important;
+}
+
+[data-theme="t15"].is-genz .burgundy-bottom-nav,
+[data-theme="t15"] .is-genz .burgundy-bottom-nav,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-bottom-nav,
+.is-genz .burgundy-bottom-nav {
+  background: rgba(244, 247, 244, 0.96) !important;
+  border-top-color: rgba(181, 201, 154, 0.5) !important;
+}
+
+[data-theme="t15"].is-genz .burgundy-bottom-nav button.is-active,
+[data-theme="t15"] .is-genz .burgundy-bottom-nav button.is-active,
+[data-theme="t15"][data-aesthetic="genz"] .burgundy-bottom-nav button.is-active,
+.is-genz .burgundy-bottom-nav button.is-active {
+  background: #283618 !important;
+  color: #fefae0 !important;
+  box-shadow: 0 4px 12px rgba(40, 54, 24, 0.3) !important;
+}
+
+/* 3. Gen-Z Polaroid Cards & Washi Tape */
+.genz-tape {
+  width: 76px;
+  height: 22px;
+  background: rgba(244, 241, 222, 0.9);
+  border: 1px dashed rgba(180, 160, 140, 0.6);
+  margin: 0 auto -12px;
+  transform: rotate(-2.5deg);
+  position: relative;
+  z-index: 5;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.genz-polaroid-card {
+  background: #ffffff;
+  padding: 12px 12px 18px;
+  border-radius: 4px;
+  border: 1px solid #e2ddd5;
+  box-shadow: 0 12px 28px -6px rgba(25, 38, 29, 0.22);
+  margin: 0 auto 18px;
+  width: min(230px, 78%);
+  transform: rotate(-1deg);
+  transition: transform 0.25s ease;
+}
+
+.genz-polaroid-card:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.genz-polaroid-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.genz-polaroid-caption {
+  margin-top: 10px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #283618;
+  letter-spacing: 0.02em;
+}
+
+/* 4. Spotify / Cassette Lo-Fi Player Widget */
+.genz-player-widget {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 18px;
+  padding: 12px 16px;
+  margin: 22px auto 0;
+  max-width: 320px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.genz-vinyl {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1a271f 28%, #466551 32%, #1a271f 36%, #466551 70%, #000 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  animation: spinVinyl 6s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spinVinyl {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.genz-player-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.genz-player-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b5c99a;
+  font-weight: 700;
+}
+
+.genz-player-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.genz-waveforms {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+
+.genz-waveforms span {
+  width: 3px;
+  background: #b5c99a;
+  border-radius: 999px;
+  animation: waveBounce 1.2s ease-in-out infinite alternate;
+}
+
+.genz-waveforms span:nth-child(2) { animation-delay: 0.2s; }
+.genz-waveforms span:nth-child(3) { animation-delay: 0.4s; }
+.genz-waveforms span:nth-child(4) { animation-delay: 0.1s; }
+.genz-waveforms span:nth-child(5) { animation-delay: 0.3s; }
+
+@keyframes waveBounce {
+  0% { height: 4px; }
+  100% { height: 16px; }
+}
+
+/* 5. Tap-to-Love Guest Interaction */
+.genz-love-section {
+  margin: 24px auto 32px;
+  padding-bottom: 24px;
+  position: relative;
+  text-align: center;
+}
+
+.genz-love-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #e76f51;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(231, 111, 81, 0.4);
+  transition: transform 0.15s ease, background 0.2s;
+}
+
+.genz-love-btn:active {
+  transform: scale(0.94);
+  background: #d85c3e;
+}
+
+.genz-love-counter {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #cad8cf;
+  margin-top: 8px;
+}
+
+.genz-floating-heart {
+  position: absolute;
+  pointer-events: none;
+  font-size: 1.4rem;
+  animation: floatHeartUp 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes floatHeartUp {
+  0% {
+    transform: translateY(0) scale(0.8) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-45px) scale(1.3) rotate(-15deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-90px) scale(1) rotate(15deg);
+    opacity: 0;
+  }
+}
+
+/* 6. Dresscode Moodboard */
+.genz-dresscode-card {
+  background: #ffffff;
+  border: 1px solid #d4ded7;
+  border-radius: 20px;
+  padding: 24px 20px;
+  margin: 24px auto;
+  box-shadow: 0 10px 28px -6px rgba(30, 44, 36, 0.15);
+  text-align: center;
+  color: #283618 !important;
+}
+
+.genz-dresscode-card .burgundy-overline,
+.genz-hashtag-box .burgundy-overline {
+  color: #2e4334 !important;
+  font-weight: 800 !important;
+  font-size: 0.68rem !important;
+  letter-spacing: 0.2em !important;
+  margin-bottom: 6px !important;
+}
+
+.genz-dresscode-card h3,
+.genz-hashtag-box h3 {
+  color: #18231c !important;
+  font-weight: 700 !important;
+}
+
+.genz-dresscode-card p,
+.genz-hashtag-box p {
+  color: #425546 !important;
+}
+
+.genz-swatches {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.genz-swatch-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.genz-swatch-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.genz-swatch-label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #606c38;
+}
+
+/* 7. Hashtag Copy Box */
+.genz-hashtag-box {
+  background: #ffffff;
+  border: 1.5px dashed #b5c99a;
+  border-radius: 18px;
+  padding: 20px;
+  margin: 24px auto 0;
+  text-align: center;
+}
+
+.genz-tag-pill {
+  display: inline-block;
+  background: #edf3ee;
+  color: #283618;
+  font-family: monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin: 4px;
+}
+
+/* 8. Gen-Z RSVP & Wedding Wall */
+.is-genz .burgundy-rsvp-mockup {
+  border: 1.5px solid #a3b18a;
+  background: #fdfcf9;
+  border-radius: 24px;
+  box-shadow: 0 12px 30px -8px rgba(58, 82, 67, 0.15);
+}
+
+.is-genz .burgundy-rsvp-mockup__header {
+  color: #3a5243;
+  border-bottom: 1px dashed #ccd5ae;
+}
+
+.is-genz .burgundy-rsvp-mockup__field label {
+  color: #3a5243;
+}
+
+.is-genz .burgundy-rsvp-mockup__input,
+.is-genz .burgundy-rsvp-mockup__textarea {
+  border-color: #ccd5ae;
+  background: #ffffff;
+  color: #283618;
+}
+
+.is-genz .burgundy-rsvp-mockup__input:focus,
+.is-genz .burgundy-rsvp-mockup__textarea:focus {
+  border-color: #3a5243;
+  box-shadow: 0 0 0 3px rgba(58, 82, 67, 0.18);
+}
+
+.is-genz .burgundy-rsvp-mockup__options button {
+  border-color: #ccd5ae;
+  background: #f4f1ea;
+  color: #3a5243;
+}
+
+.is-genz .burgundy-rsvp-mockup__options button.is-selected {
+  background: #3a5243;
+  border-color: #3a5243;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(58, 82, 67, 0.25);
+}
+
+.is-genz .burgundy-rsvp-mockup__btn {
+  background: #3a5243;
+  box-shadow: 0 4px 14px rgba(58, 82, 67, 0.25);
+}
+
+.is-genz .burgundy-rsvp-mockup__btn:hover {
+  background: #2b3e32;
+}
+
+.is-genz .burgundy-wall__title {
+  color: #2b3e32;
+}
+
+.is-genz .burgundy-wall__name {
+  color: #2b3e32;
+}
+
+/* Locked Confirmation & QR Check-in Ticket */
+.burgundy-rsvp-locked {
+  gap: 14px;
+}
+
+.burgundy-rsvp-locked__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #a7f3d0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  align-self: flex-start;
+}
+
+.burgundy-rsvp-locked__badge.is-absent {
+  background: rgba(244, 63, 94, 0.14);
+  border-color: rgba(251, 113, 133, 0.4);
+  color: #fecdd3;
+}
+
+.burgundy-rsvp-locked__summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.burgundy-rsvp-locked__summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.burgundy-rsvp-locked__summary span {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.72;
+}
+
+.burgundy-rsvp-locked__summary strong {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.burgundy-rsvp-locked__note {
+  grid-column: 1 / -1;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.16);
+}
+
+.burgundy-rsvp-locked__note p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.burgundy-rsvp-locked__lock-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 0.88;
+}
+
+.burgundy-rsvp-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(234, 183, 0, 0.4);
+  text-align: center;
+}
+
+.burgundy-rsvp-qr__head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #fde68a;
+}
+
+.burgundy-rsvp-qr__head small {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(16, 185, 129, 0.22);
+  color: #a7f3d0;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+}
+
+.burgundy-rsvp-qr__head small.is-used {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fde68a;
+  border-color: rgba(251, 191, 36, 0.45);
+}
+
+.burgundy-rsvp-qr__code {
+  padding: 12px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 2px solid rgba(234, 183, 0, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  line-height: 0;
+}
+
+.burgundy-rsvp-qr__code svg {
+  width: 176px;
+  height: 176px;
+  display: block;
+}
+
+.burgundy-rsvp-qr__serial {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  opacity: 0.92;
+}
+
+.burgundy-rsvp-qr__hint {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  opacity: 0.84;
+  max-width: 280px;
+}
+
+.burgundy-rsvp-qr__download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.burgundy-rsvp-cancel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff6f1;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.burgundy-rsvp-cancel-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.is-genz .burgundy-rsvp-locked__badge {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #065f46;
+}
+
+.is-genz .burgundy-rsvp-locked__badge.is-absent {
+  background: #fff1f2;
+  border-color: #fda4af;
+  color: #9f1239;
+}
+
+.is-genz .burgundy-rsvp-locked__summary {
+  background: #f6f4ef;
+  border-color: #d9dfd1;
+  color: #283618;
+}
+
+.is-genz .burgundy-rsvp-locked__note {
+  border-top-color: #d9dfd1;
+}
+
+.is-genz .burgundy-rsvp-locked__lock-note {
+  color: #4a5539;
+  opacity: 1;
+}
+
+.is-genz .burgundy-rsvp-qr {
+  background: #fbfaf7;
+  border-color: #c8d2bc;
+  color: #283618;
+}
+
+.is-genz .burgundy-rsvp-qr__head {
+  color: #2b3e32;
+}
+
+.is-genz .burgundy-rsvp-qr__head small {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #6ee7b7;
+}
+
+.is-genz .burgundy-rsvp-qr__head small.is-used {
+  background: #fffbeb;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+.is-genz .burgundy-rsvp-qr__code {
+  border-color: #3a5243;
+  box-shadow: 0 8px 20px rgba(58, 82, 67, 0.12);
+}
+
+.is-genz .burgundy-rsvp-qr__hint {
+  color: #4a5539;
+  opacity: 1;
+}
+
+.is-genz .burgundy-rsvp-cancel-btn {
+  border-color: #3a5243;
+  background: #f4f1ea;
+  color: #2b3e32;
+}
+
+.is-genz .burgundy-rsvp-cancel-btn:hover {
+  background: #e9e4d9;
+}
+
+.is-genz .burgundy-wall__card {
+  border: 1px solid #dbe1d2;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(58, 82, 67, 0.06);
+}
