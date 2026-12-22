@@ -48,10 +48,12 @@ test('adapter does not inherit another couple’s private demo fields', () => {
   assert.match(adapter, /gallery: \{ images: \[\] \}/);
 });
 
-test('Sheila-inspired template is registered without importing their assets', () => {
-  const theme = source('../src/lib/theme-resolver.ts');
+test('legacy theme records remain archival while the public catalog exposes only the active theme', async () => {
+  const { templates } = await import('../src/lib/dummy-data.ts');
   const catalog = source('../src/lib/theme-catalog.ts');
-  assert.match(theme, /"t14"/);
+  const marketplace = source('../src/routes/marketplace.tsx');
   assert.match(catalog, /id: "t14"/);
-  assert.doesNotMatch(source('../src/components/preview/SheilaEditorial.tsx'), /punakawandigital\.com/);
+  assert.deepEqual(templates.map((theme) => theme.id), ['t15']);
+  assert.match(marketplace, /templates\.map/);
+  assert.doesNotMatch(source('../src/components/preview/MobileFrame.tsx'), /<SheilaEditorial/);
 });
