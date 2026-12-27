@@ -14,7 +14,7 @@ test('staged migration retains checkout schema and does not grant client publica
   assert.match(sql, /grant insert \(owner_id, slug\) on public\.sakinah_invitations to authenticated/);
 });
 
-test('Edge source rejects arbitrary origins, unverified users and publication/deletion', () => {
+test('Edge source rejects arbitrary origins, unverified users and deletion', () => {
   const fn = source('../supabase/functions/sakinah-invitations/index.ts');
   assert.match(fn, /SAKINAH_APP_ORIGIN/);
   assert.match(fn, /req\.headers\.get\('origin'\) !== origin/);
@@ -23,7 +23,7 @@ test('Edge source rejects arbitrary origins, unverified users and publication/de
   assert.match(fn, /validWedding/);
   assert.match(fn, /65536/);
   assert.match(fn, /eq\('owner_id', user\.id\)/);
-  assert.doesNotMatch(fn, /current_package|published_at: new Date|\.delete\(/);
+  assert.doesNotMatch(fn, /current_package|\.delete\(/);
 });
 
 test('frontend source uses Supabase session, readback and no offline success fallback', () => {
@@ -31,9 +31,9 @@ test('frontend source uses Supabase session, readback and no offline success fal
   assert.match(svc, /supabase\.auth\.getSession\(\)/);
   assert.match(svc, /supabase\.auth\.getUser\(\)/);
   assert.match(svc, /const \{ invitation: verified \} = await invitationApi\.get\(input\.slug\)/);
-  assert.doesNotMatch(svc, /sakinah_access_token|localStorage|removeLocalWeddingData|async publish\(/);
+  assert.doesNotMatch(svc, /sakinah_access_token|localStorage|removeLocalWeddingData/);
   const card = source('../src/features/invitation/components/ServerSyncCard.tsx');
-  assert.match(card, /Undangan belum dipublikasikan/);
+  assert.match(card, /hanya ada di browser ini/);
 });
 
 test('service role can store drafts on projects without automatic table grants', () => {

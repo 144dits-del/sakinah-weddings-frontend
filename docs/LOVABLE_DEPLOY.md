@@ -8,7 +8,7 @@ Buka pengaturan GitHub di project Lovable dan lihat nama branch aktifnya. Commit
 
 ## 2. Isi secret
 
-Di **More → Secrets**, tambahkan `SAKINAH_APP_ORIGIN` dengan alamat tempat pengguna membuka aplikasi, misalnya `https://sakinah.studio`. Tulis tanpa garis miring di akhir. Hanya satu alamat yang diterima, sehingga simpan server tidak berfungsi dari alamat lain, termasuk pratinjau di editor Lovable.
+Di **More → Secrets**, tambahkan `SAKINAH_APP_ORIGIN` dengan alamat tempat pengguna membuka aplikasi, saat ini `https://sakinahweb.lovable.app`. Tulis tanpa garis miring di akhir. Hanya satu alamat yang diterima, sehingga simpan server tidak berfungsi dari alamat lain, termasuk pratinjau di editor Lovable.
 
 Jangan isi `SAKINAH_PAYMENTS_ENABLED`. Tanpa secret itu, checkout tetap mati.
 
@@ -35,3 +35,23 @@ Jika ada migrasi yang gagal, berhenti dan tampilkan pesan errornya. Jangan mempe
 2. Masuk dengan akun uji, isi nama mempelai dan alamat, lalu tekan **Simpan ke server**. Status harus menjadi "sudah tersimpan di server".
 3. Masuk dengan akun yang sama di browser lain. Undangan yang sama harus muncul.
 4. Masuk dengan akun berbeda. Undangan tadi tidak boleh terlihat.
+
+## 5. Pasang publikasi undangan
+
+Langkah ini untuk project yang sudah menjalankan tiga migrasi di atas. Urutannya penting: fungsi versi baru membaca kolom yang dibuat migrasi, jadi migrasi harus selesai lebih dulu.
+
+```text
+Pasang publikasi undangan dari repo. Jangan menulis ulang atau mengubah file.
+
+1. Jalankan supabase/migrations/20261227120000_invitation_publication.sql persis seperti isinya. Tiga migrasi sebelumnya sudah terpasang, jangan dijalankan lagi.
+2. Setelah migrasi berhasil, deploy ulang edge function sakinah-invitations dengan verify_jwt = true.
+3. Jangan deploy sakinah-webhook dan jangan menambah secret SAKINAH_PAYMENTS_ENABLED.
+
+Jika migrasi gagal, berhenti dan tampilkan pesan errornya. Jangan memberi akses baca tabel ke anon.
+```
+
+Terbitkan aplikasi, lalu periksa dari `https://sakinahweb.lovable.app`:
+
+1. Tekan **Publikasikan** di dashboard, salin tautannya, dan buka di HP lain tanpa masuk. Nama, jadwal, dan lokasi harus tampil.
+2. Ubah lokasi acara. Tamu tetap melihat lokasi lama sampai **Perbarui undangan** ditekan.
+3. Tekan **Tarik undangan**. Tautan harus menampilkan "Undangan tidak ditemukan".

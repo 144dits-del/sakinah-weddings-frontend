@@ -37,8 +37,7 @@ export function ServerSyncCard({
     >
       <p role="status">{messages[status]}</p>
       <p className="mt-1 text-xs text-muted-foreground">
-        Undangan belum dipublikasikan. Foto, daftar tamu, kado, musik, dan pengaturan lain hanya ada
-        di browser ini.
+        Foto, daftar tamu, kado, musik, dan pengaturan lain hanya ada di browser ini.
       </p>
       {status === "local-only" && (
         <p className="mt-1 text-xs text-muted-foreground">

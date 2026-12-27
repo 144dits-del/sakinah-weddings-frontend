@@ -102,8 +102,8 @@ export const defaultDummyInvitation: InvitationData = {
 export const weddingToInvitation = (
   w: import("./dummy-data").WeddingData,
   themeId = "t1",
+  uploadedPhotos = getAllPhotosFlat(w.subdomain),
 ): InvitationData => {
-  const uploadedPhotos = getAllPhotosFlat(w.subdomain);
   const baseInvitation: InvitationData = {
     meta: { slug: w.subdomain, theme: themeId, language: "id" },
     couple: {
