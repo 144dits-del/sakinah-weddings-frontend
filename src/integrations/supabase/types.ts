@@ -73,6 +73,7 @@ export type Database = {
           id: string
           owner_id: string
           published_at: string | null
+          published_data: Json | null
           slug: string
           wedding_data: NonNullable<Json>
         }
@@ -82,6 +83,7 @@ export type Database = {
           id?: string
           owner_id: string
           published_at?: string | null
+          published_data?: Json | null
           slug: string
           wedding_data?: NonNullable<Json>
         }
@@ -90,6 +92,7 @@ export type Database = {
           id?: string
           owner_id?: string
           published_at?: string | null
+          published_data?: Json | null
           slug?: string
           wedding_data?: NonNullable<Json>
         }
@@ -276,6 +279,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      sakinah_published_invitation: { Args: { p_slug: string }; Returns: Json }
       sakinah_reconcile_payment: {
         Args: {
           p_base: number
