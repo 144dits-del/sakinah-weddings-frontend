@@ -62,3 +62,9 @@ test('dashboard preserves original imports and uses existing weddingData and act
   assert.match(dashboard, /weddingData\.groom/);
   assert.match(dashboard, /activePkg/);
 });
+
+test('saving couple names keeps the photo stored on the same person', () => {
+  const dashboard = source('../src/routes/dashboard.tsx');
+  assert.match(dashboard, /groom: \{ \.\.\.weddingData\.groom, fullName: groomFull/);
+  assert.match(dashboard, /bride: \{ \.\.\.weddingData\.bride, fullName: brideFull/);
+});
