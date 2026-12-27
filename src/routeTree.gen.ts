@@ -9,70 +9,30 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WizardRouteImport } from './routes/wizard'
-import { Route as RegisterRouteImport } from './routes/register'
-import { Route as PreviewRouteImport } from './routes/preview'
-import { Route as MarketplaceRouteImport } from './routes/marketplace'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as CheckinRouteImport } from './routes/checkin'
-import { Route as BillingRouteImport } from './routes/billing'
-import { Route as AdminRouteImport } from './routes/admin'
-import { Route as SlugRouteImport } from './routes/$slug'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as WeddingSlugRouteImport } from './routes/wedding.$slug'
-import { Route as OnboardingPackageRouteImport } from './routes/onboarding.package'
-import { Route as OnboardingDomainRouteImport } from './routes/onboarding.domain'
-import { Route as OnboardingCoupleRouteImport } from './routes/onboarding.couple'
-import { Route as OnboardingCheckoutRouteImport } from './routes/onboarding.checkout'
-import { Route as KepadaGuestRouteImport } from './routes/kepada.$guest'
+import { Route as SlugRouteImport } from './routes/$slug'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as BillingRouteImport } from './routes/billing'
+import { Route as CheckinRouteImport } from './routes/checkin'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as MarketplaceRouteImport } from './routes/marketplace'
+import { Route as PreviewRouteImport } from './routes/preview'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as WizardRouteImport } from './routes/wizard'
 import { Route as InviteTokenRouteImport } from './routes/invite.$token'
-import { Route as WeddingSlugGuestRouteImport } from './routes/wedding.$slug.$guest'
+import { Route as KepadaGuestRouteImport } from './routes/kepada.$guest'
+import { Route as OnboardingCheckoutRouteImport } from './routes/onboarding.checkout'
+import { Route as OnboardingCoupleRouteImport } from './routes/onboarding.couple'
+import { Route as OnboardingDomainRouteImport } from './routes/onboarding.domain'
+import { Route as OnboardingPackageRouteImport } from './routes/onboarding.package'
+import { Route as WeddingSlugRouteImport } from './routes/wedding.$slug'
 import { Route as SlugKepadaGuestRouteImport } from './routes/$slug.kepada.$guest'
+import { Route as WeddingSlugGuestRouteImport } from './routes/wedding.$slug.$guest'
 
-const WizardRoute = WizardRouteImport.update({
-  id: '/wizard',
-  path: '/wizard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RegisterRoute = RegisterRouteImport.update({
-  id: '/register',
-  path: '/register',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PreviewRoute = PreviewRouteImport.update({
-  id: '/preview',
-  path: '/preview',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MarketplaceRoute = MarketplaceRouteImport.update({
-  id: '/marketplace',
-  path: '/marketplace',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CheckinRoute = CheckinRouteImport.update({
-  id: '/checkin',
-  path: '/checkin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BillingRoute = BillingRouteImport.update({
-  id: '/billing',
-  path: '/billing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SlugRoute = SlugRouteImport.update({
@@ -80,39 +40,49 @@ const SlugRoute = SlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WeddingSlugRoute = WeddingSlugRouteImport.update({
-  id: '/wedding/$slug',
-  path: '/wedding/$slug',
+const BillingRoute = BillingRouteImport.update({
+  id: '/billing',
+  path: '/billing',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OnboardingPackageRoute = OnboardingPackageRouteImport.update({
-  id: '/onboarding/package',
-  path: '/onboarding/package',
+const CheckinRoute = CheckinRouteImport.update({
+  id: '/checkin',
+  path: '/checkin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OnboardingDomainRoute = OnboardingDomainRouteImport.update({
-  id: '/onboarding/domain',
-  path: '/onboarding/domain',
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OnboardingCoupleRoute = OnboardingCoupleRouteImport.update({
-  id: '/onboarding/couple',
-  path: '/onboarding/couple',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OnboardingCheckoutRoute = OnboardingCheckoutRouteImport.update({
-  id: '/onboarding/checkout',
-  path: '/onboarding/checkout',
+const MarketplaceRoute = MarketplaceRouteImport.update({
+  id: '/marketplace',
+  path: '/marketplace',
   getParentRoute: () => rootRouteImport,
 } as any)
-const KepadaGuestRoute = KepadaGuestRouteImport.update({
-  id: '/kepada/$guest',
-  path: '/kepada/$guest',
+const PreviewRoute = PreviewRouteImport.update({
+  id: '/preview',
+  path: '/preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WizardRoute = WizardRouteImport.update({
+  id: '/wizard',
+  path: '/wizard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InviteTokenRoute = InviteTokenRouteImport.update({
@@ -120,15 +90,45 @@ const InviteTokenRoute = InviteTokenRouteImport.update({
   path: '/invite/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WeddingSlugGuestRoute = WeddingSlugGuestRouteImport.update({
-  id: '/$guest',
-  path: '/$guest',
-  getParentRoute: () => WeddingSlugRoute,
+const KepadaGuestRoute = KepadaGuestRouteImport.update({
+  id: '/kepada/$guest',
+  path: '/kepada/$guest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingCheckoutRoute = OnboardingCheckoutRouteImport.update({
+  id: '/onboarding/checkout',
+  path: '/onboarding/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingCoupleRoute = OnboardingCoupleRouteImport.update({
+  id: '/onboarding/couple',
+  path: '/onboarding/couple',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingDomainRoute = OnboardingDomainRouteImport.update({
+  id: '/onboarding/domain',
+  path: '/onboarding/domain',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingPackageRoute = OnboardingPackageRouteImport.update({
+  id: '/onboarding/package',
+  path: '/onboarding/package',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WeddingSlugRoute = WeddingSlugRouteImport.update({
+  id: '/wedding/$slug',
+  path: '/wedding/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const SlugKepadaGuestRoute = SlugKepadaGuestRouteImport.update({
   id: '/kepada/$guest',
   path: '/kepada/$guest',
   getParentRoute: () => SlugRoute,
+} as any)
+const WeddingSlugGuestRoute = WeddingSlugGuestRouteImport.update({
+  id: '/$guest',
+  path: '/$guest',
+  getParentRoute: () => WeddingSlugRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -290,67 +290,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/wizard': {
-      id: '/wizard'
-      path: '/wizard'
-      fullPath: '/wizard'
-      preLoaderRoute: typeof WizardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/register': {
-      id: '/register'
-      path: '/register'
-      fullPath: '/register'
-      preLoaderRoute: typeof RegisterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/preview': {
-      id: '/preview'
-      path: '/preview'
-      fullPath: '/preview'
-      preLoaderRoute: typeof PreviewRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/marketplace': {
-      id: '/marketplace'
-      path: '/marketplace'
-      fullPath: '/marketplace'
-      preLoaderRoute: typeof MarketplaceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/checkin': {
-      id: '/checkin'
-      path: '/checkin'
-      fullPath: '/checkin'
-      preLoaderRoute: typeof CheckinRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/billing': {
-      id: '/billing'
-      path: '/billing'
-      fullPath: '/billing'
-      preLoaderRoute: typeof BillingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$slug': {
@@ -360,53 +304,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/wedding/$slug': {
-      id: '/wedding/$slug'
-      path: '/wedding/$slug'
-      fullPath: '/wedding/$slug'
-      preLoaderRoute: typeof WeddingSlugRouteImport
+    '/billing': {
+      id: '/billing'
+      path: '/billing'
+      fullPath: '/billing'
+      preLoaderRoute: typeof BillingRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/onboarding/package': {
-      id: '/onboarding/package'
-      path: '/onboarding/package'
-      fullPath: '/onboarding/package'
-      preLoaderRoute: typeof OnboardingPackageRouteImport
+    '/checkin': {
+      id: '/checkin'
+      path: '/checkin'
+      fullPath: '/checkin'
+      preLoaderRoute: typeof CheckinRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/onboarding/domain': {
-      id: '/onboarding/domain'
-      path: '/onboarding/domain'
-      fullPath: '/onboarding/domain'
-      preLoaderRoute: typeof OnboardingDomainRouteImport
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/onboarding/couple': {
-      id: '/onboarding/couple'
-      path: '/onboarding/couple'
-      fullPath: '/onboarding/couple'
-      preLoaderRoute: typeof OnboardingCoupleRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/onboarding/checkout': {
-      id: '/onboarding/checkout'
-      path: '/onboarding/checkout'
-      fullPath: '/onboarding/checkout'
-      preLoaderRoute: typeof OnboardingCheckoutRouteImport
+    '/marketplace': {
+      id: '/marketplace'
+      path: '/marketplace'
+      fullPath: '/marketplace'
+      preLoaderRoute: typeof MarketplaceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/kepada/$guest': {
-      id: '/kepada/$guest'
-      path: '/kepada/$guest'
-      fullPath: '/kepada/$guest'
-      preLoaderRoute: typeof KepadaGuestRouteImport
+    '/preview': {
+      id: '/preview'
+      path: '/preview'
+      fullPath: '/preview'
+      preLoaderRoute: typeof PreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wizard': {
+      id: '/wizard'
+      path: '/wizard'
+      fullPath: '/wizard'
+      preLoaderRoute: typeof WizardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/invite/$token': {
@@ -416,12 +374,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InviteTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/wedding/$slug/$guest': {
-      id: '/wedding/$slug/$guest'
-      path: '/$guest'
-      fullPath: '/wedding/$slug/$guest'
-      preLoaderRoute: typeof WeddingSlugGuestRouteImport
-      parentRoute: typeof WeddingSlugRoute
+    '/kepada/$guest': {
+      id: '/kepada/$guest'
+      path: '/kepada/$guest'
+      fullPath: '/kepada/$guest'
+      preLoaderRoute: typeof KepadaGuestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding/checkout': {
+      id: '/onboarding/checkout'
+      path: '/onboarding/checkout'
+      fullPath: '/onboarding/checkout'
+      preLoaderRoute: typeof OnboardingCheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding/couple': {
+      id: '/onboarding/couple'
+      path: '/onboarding/couple'
+      fullPath: '/onboarding/couple'
+      preLoaderRoute: typeof OnboardingCoupleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding/domain': {
+      id: '/onboarding/domain'
+      path: '/onboarding/domain'
+      fullPath: '/onboarding/domain'
+      preLoaderRoute: typeof OnboardingDomainRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding/package': {
+      id: '/onboarding/package'
+      path: '/onboarding/package'
+      fullPath: '/onboarding/package'
+      preLoaderRoute: typeof OnboardingPackageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wedding/$slug': {
+      id: '/wedding/$slug'
+      path: '/wedding/$slug'
+      fullPath: '/wedding/$slug'
+      preLoaderRoute: typeof WeddingSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/$slug/kepada/$guest': {
       id: '/$slug/kepada/$guest'
@@ -429,6 +422,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/$slug/kepada/$guest'
       preLoaderRoute: typeof SlugKepadaGuestRouteImport
       parentRoute: typeof SlugRoute
+    }
+    '/wedding/$slug/$guest': {
+      id: '/wedding/$slug/$guest'
+      path: '/$guest'
+      fullPath: '/wedding/$slug/$guest'
+      preLoaderRoute: typeof WeddingSlugGuestRouteImport
+      parentRoute: typeof WeddingSlugRoute
     }
   }
 }
