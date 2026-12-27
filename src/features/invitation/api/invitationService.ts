@@ -1,6 +1,7 @@
 // Staged authenticated storage API; public rendering and publication remain disabled.
 import type { WeddingData } from "@/lib/dummy-data";
 import { supabase } from "@/integrations/supabase/client";
+import { canonical } from "@/features/invitation/services/draftSync";
 
 export interface InvitationSummary {
   id: string;
@@ -15,10 +16,6 @@ export interface CreateInvitationInput { slug: string; wedding_data: WeddingData
 export interface UpdateInvitationInput { wedding_data: WeddingData }
 
 const validSlug = (slug: string) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) && slug.length >= 3 && slug.length <= 63;
-// PostgreSQL jsonb normalizes object key ordering; compare semantic values, not serialized order.
-const canonical = (value: unknown): string => JSON.stringify(value, (_, item: unknown) =>
-  item && typeof item === 'object' && !Array.isArray(item)
-    ? Object.fromEntries(Object.entries(item).sort(([a], [b]) => a.localeCompare(b))) : item);
 async function authFetch(path: string, init: RequestInit = {}): Promise<Response> {
   const { data: { session }, error } = await supabase.auth.getSession();
   if (error || !session?.access_token) throw new Error('Masuk dengan akun Supabase untuk menyimpan undangan.');
@@ -36,6 +33,7 @@ async function authFetch(path: string, init: RequestInit = {}): Promise<Response
 async function handleResponse<T>(res: Response): Promise<T> {
   if (!res.ok) {
     const err = await res.json().catch(() => ({ error: "Request failed" }));
+    if (String(err.error).startsWith("Slug already exists")) throw new Error("Alamat undangan sudah dipakai. Pilih nama lain di Pengaturan Umum.");
     throw new Error(err.error ?? `HTTP ${res.status}`);
   }
   return res.json();

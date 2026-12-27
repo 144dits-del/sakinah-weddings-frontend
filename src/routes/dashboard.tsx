@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { toast, Toaster } from "sonner";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { getNextOnboardingPath } from "@/features/onboarding/services/onboardingService";
 import {
   getStoredWeddingData,
@@ -32,7 +32,9 @@ import { PaymentModal } from "@/features/payments/components/PaymentModal";
 import { supabase } from "@/integrations/supabase/client";
 import { activePackage, getPaymentAccount } from "@/features/payments/liveCheckout";
 import { InvitationExtrasEditor } from "@/features/invitation/components/InvitationExtrasEditor";
-import { MigrateToServerButton } from "@/features/invitation/components/MigrateToServerButton";
+import { ServerSyncCard } from "@/features/invitation/components/ServerSyncCard";
+import { invitationService } from "@/features/invitation/api/invitationService";
+import { openServerDraft, restoreServerDraft, saveServerDraft, type ServerSync } from "@/features/invitation/services/draftSync";
 import { MusicSelector } from "@/features/media/components/MusicSelector";
 import { PackageUpgradeModal } from "@/features/packages/components/PackageUpgradeModal";
 import { getEffectivePackage, canUseFeature, PackageTier, FeatureId } from "@/features/packages/packagePermissions";
@@ -166,47 +168,18 @@ function Dashboard() {
   const [guestName, setGuestName] = useState("");
   const [guestAddress, setGuestAddress] = useState("");
 
-  // Muat data saat load
-  useEffect(() => {
-    // Local draft identity is not authentication. Only Supabase Auth may open the dashboard.
-    let mounted = true;
-    void supabase.auth.getUser().then(async ({ data: { user }, error }) => {
-      if (!mounted) return;
-      if (error || !user || user.is_anonymous) {
-        setIsAuthorized(false);
-        window.location.replace('/login');
-        return;
-      }
-      const email = user.email || '';
-      localStorage.setItem('sakinah_user_email', email);
-      const nextPath = getNextOnboardingPath(email);
-      if (nextPath !== '/dashboard') {
-        setIsAuthorized(false);
-        window.location.replace(nextPath);
-        return;
-      }
-      try {
-        const account = await getPaymentAccount();
-        const localSlug = getStoredWeddingData().subdomain;
-        const invitation = account.invitations.find((item) => item.slug === localSlug);
-        if (mounted) setActivePkg(invitation ? activePackage(account.entitlements, invitation.id) : 'Sakinah');
-      } catch {
-        // Fail closed: unavailable server does not grant paid features.
-        if (mounted) setActivePkg('Sakinah');
-      }
-      if (mounted) setIsAuthorized(true);
-    });
+  const [serverSync, setServerSync] = useState<ServerSync>({ status: "loading", slug: null });
+  const [serverBusy, setServerBusy] = useState(false);
+  const serverSyncRef = useRef<ServerSync>(serverSync);
+  const serverQueue = useRef<Promise<void>>(Promise.resolve());
 
-    // The retired catalogue in localStorage is preserved for migration, not shown.
-    setTemplatesList(defaultDashboardTemplates);
+  const updateServerSync = (next: ServerSync) => {
+    serverSyncRef.current = next;
+    setServerSync(next);
+  };
 
-    const data = getStoredWeddingData();
+  const hydrateForms = (data: WeddingData) => {
     setWeddingData(data);
-    // Paid tier is loaded only from the authenticated server entitlement above.
-    setActivePkg('Sakinah');
-    // Authenticated entitlement is applied after draft hydration.
-    setSelectedTemplate("t15");
-    setSelectedMusic(localStorage.getItem("sakinah_selected_music") || "Beautiful - Instrumental");
 
     // Muat data domain & SEO
     setDomainName(data.subdomain);
@@ -244,6 +217,90 @@ function Dashboard() {
     setResepsiVenue(data.resepsi.venue);
     setResepsiMaps(data.resepsi.maps || "");
     setResepsiMain(data.mainEvent ? data.mainEvent === "resepsi" : localStorage.getItem("sakinah_resepsi_main") === "true");
+  };
+
+  // Antrean menjaga urutan simpan agar versi lama tidak menimpa versi baru.
+  const runServerAction = (action: (email: string) => Promise<ServerSync>, reloadForms = false) => {
+    serverQueue.current = serverQueue.current.then(async () => {
+      setServerBusy(true);
+      try {
+        const next = await action(localStorage.getItem("sakinah_user_email") || "");
+        if (reloadForms) hydrateForms(getStoredWeddingData());
+        updateServerSync(next);
+        if (next.status === "synced") toast.success("Undangan tersimpan di server.");
+        if (next.status === "conflict") toast.error("Versi di server berbeda. Pilih versi yang dipakai di bagian atas halaman.");
+      } catch (error) {
+        const { slug, status } = serverSyncRef.current;
+        if (slug !== null && status === "synced") updateServerSync({ status: "unsaved", slug });
+        toast.error(error instanceof Error && !(error instanceof TypeError)
+          ? error.message
+          : "Server tidak dapat dihubungi. Draf tetap ada di browser ini.");
+      } finally {
+        setServerBusy(false);
+      }
+    });
+  };
+
+  const saveToServer = (overwrite = false) =>
+    runServerAction((email) => saveServerDraft(invitationService, email, serverSyncRef.current.slug, overwrite), overwrite);
+  const loadFromServer = () => {
+    const { slug } = serverSyncRef.current;
+    runServerAction((email) => slug
+      ? restoreServerDraft(invitationService, email, slug)
+      : openServerDraft(invitationService, email), true);
+  };
+  // Simpan pertama harus dipilih pengguna karena alamatnya langsung dipesan di server.
+  const syncIfOnServer = () => {
+    const { status } = serverSyncRef.current;
+    if (status === "synced" || status === "unsaved") saveToServer();
+  };
+
+  // Muat data saat load
+  useEffect(() => {
+    // Local draft identity is not authentication. Only Supabase Auth may open the dashboard.
+    let mounted = true;
+    void supabase.auth.getUser().then(async ({ data: { user }, error }) => {
+      if (!mounted) return;
+      if (error || !user || user.is_anonymous) {
+        setIsAuthorized(false);
+        window.location.replace('/login');
+        return;
+      }
+      const email = user.email || '';
+      localStorage.setItem('sakinah_user_email', email);
+      const sync = await openServerDraft(invitationService, email)
+        .catch((): ServerSync => ({ status: 'unavailable', slug: null }));
+      if (!mounted) return;
+      const nextPath = getNextOnboardingPath(email);
+      if (sync.slug === null && nextPath !== '/dashboard') {
+        setIsAuthorized(false);
+        window.location.replace(nextPath);
+        return;
+      }
+      hydrateForms(getStoredWeddingData());
+      updateServerSync(sync);
+      try {
+        const account = await getPaymentAccount();
+        const localSlug = getStoredWeddingData().subdomain;
+        const invitation = account.invitations.find((item) => item.slug === localSlug);
+        if (mounted) setActivePkg(invitation ? activePackage(account.entitlements, invitation.id) : 'Sakinah');
+      } catch {
+        // Fail closed: unavailable server does not grant paid features.
+        if (mounted) setActivePkg('Sakinah');
+      }
+      if (mounted) setIsAuthorized(true);
+    });
+
+    // The retired catalogue in localStorage is preserved for migration, not shown.
+    setTemplatesList(defaultDashboardTemplates);
+
+    const data = getStoredWeddingData();
+    hydrateForms(data);
+    // Paid tier is loaded only from the authenticated server entitlement above.
+    setActivePkg('Sakinah');
+    // Authenticated entitlement is applied after draft hydration.
+    setSelectedTemplate("t15");
+    setSelectedMusic(localStorage.getItem("sakinah_selected_music") || "Beautiful - Instrumental");
 
     // Muat RSVP
     setRsvpActive(localStorage.getItem("sakinah_rsvp_active") !== "false");
@@ -297,7 +354,8 @@ function Dashboard() {
   const handleSaveWeddingData = (updated: WeddingData) => {
     setStoredWeddingData(updated);
     setWeddingData(updated);
-    toast.success("Informasi Pernikahan berhasil disimpan!", { duration: 2500 });
+    toast.success("Informasi Pernikahan tersimpan di browser ini.", { duration: 2500 });
+    syncIfOnServer();
   };
 
   const handleSaveGeneralSettings = () => {
@@ -305,6 +363,12 @@ function Dashboard() {
     const email = localStorage.getItem("sakinah_user_email") || "";
     if (domainName.trim() && (slug !== domainName.trim().toLowerCase() || !checkDomainAvailability(slug, email).locallyAvailable)) {
       toast.error("Nama alamat tidak valid atau telah dipakai oleh draft lain di browser ini.");
+      return;
+    }
+    const serverSlug = serverSyncRef.current.slug;
+    if (serverSlug !== null && slug !== serverSlug) {
+      setDomainName(serverSlug);
+      toast.error("Alamat yang sudah tersimpan di server belum bisa diganti.");
       return;
     }
     const updated = { ...weddingData, subdomain: slug };
@@ -315,6 +379,7 @@ function Dashboard() {
     localStorage.setItem("sakinah_site_desc", siteDesc);
     localStorage.setItem("sakinah_site_keywords", siteKeywords);
     toast.success("Draft nama alamat & SEO tersimpan di browser ini; belum dipublikasikan.");
+    syncIfOnServer();
   };
 
   const handleSaveGroom = () => {
@@ -571,10 +636,10 @@ function Dashboard() {
           <div>
             <div className="flex items-center gap-2 mb-1.5">
               <Badge variant="outline" className="border-gold/40 text-gold text-[10px] tracking-wide font-normal">
-                Draft Lokal
+                {serverSync.status === "synced" ? "Draft" : "Draft Lokal"}
               </Badge>
               <span className="text-[11px] text-muted-foreground flex items-center gap-1">
-                <CheckCircle2 className="h-3 w-3 text-emerald-600" /> Tersimpan di Browser
+                <CheckCircle2 className="h-3 w-3 text-emerald-600" /> {serverSync.status === "synced" ? "Tersimpan di Server" : "Tersimpan di Browser"}
               </span>
             </div>
             <h1 className="font-display text-3xl font-bold text-foreground">
@@ -616,6 +681,17 @@ function Dashboard() {
           </div>
         </div>
 
+        {(tab === "Dashboard" || tab === "Pengaturan Umum" || ["unavailable", "unsaved", "conflict"].includes(serverSync.status)) && (
+          <ServerSyncCard
+            sync={serverSync}
+            slug={weddingData.subdomain}
+            busy={serverBusy}
+            onRetry={loadFromServer}
+            onSave={saveToServer}
+            onUseServer={loadFromServer}
+          />
+        )}
+
         {/* DEMO PACKAGE SWITCHER */}
         <a href="/billing" className="mb-6 inline-block rounded-full border border-gold px-5 py-2 text-sm">Paket dan pembayaran terverifikasi →</a>
 
@@ -639,7 +715,7 @@ function Dashboard() {
                   </Badge>
                   <p className="text-[11px] text-muted-foreground mt-2 leading-relaxed">
                     {activePkg === "Sakinah"
-                      ? "Fitur standar aktif dengan penyimpanan draf lokal di browser ini."
+                      ? "Fitur standar aktif."
                       : "Semua fitur eksklusif premium aktif untuk akun Anda."}
                   </p>
                 </div>
@@ -671,10 +747,10 @@ function Dashboard() {
                         https://sakinah.studio/{weddingData.subdomain}
                       </div>
                       <Badge variant="outline" className="mt-2 text-[10px] border-amber-500/40 text-amber-600 dark:text-amber-400">
-                        Pending (Draft Lokal)
+                        Pending (Belum Dipublikasikan)
                       </Badge>
                       <p className="text-[11px] text-muted-foreground mt-2 leading-relaxed">
-                        Subdomain tersimpan lokal. Tautan publik belum aktif sebelum publikasi ke server.
+                        Tautan publik belum aktif karena undangan belum dipublikasikan.
                       </p>
                     </>
                   ) : (
@@ -780,12 +856,12 @@ function Dashboard() {
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <Badge className="bg-gold text-primary-foreground text-[9px] uppercase tracking-wider">
-                    Penyimpanan Lokal
+                    Draf
                   </Badge>
                   <span className="text-xs font-semibold text-foreground">Draft Undangan Belum Dipublikasikan</span>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Perubahan Anda disimpan secara aman di peramban lokal. Anda dapat melengkapi informasi kedua mempelai, tema, dan rangkaian acara sebelum tautan resmi diluncurkan.
+                  Anda dapat melengkapi informasi kedua mempelai, tema, dan rangkaian acara sebelum tautan resmi diluncurkan.
                 </p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
@@ -991,14 +1067,8 @@ function Dashboard() {
                                   Pratinjau format: https://sakinah.studio/{domainName || "nama-kalian"}
                                 </p>
                                 <p className="mt-2 text-[10px] text-muted-foreground bg-cream/40 px-3 py-2 rounded-lg border border-gold/10">
-                                  Hanya draft di browser ini; ketersediaan global dan publikasi alamat memerlukan pemeriksaan server.
+                                  Ketersediaan alamat diperiksa saat undangan pertama kali disimpan ke server.
                                 </p>
-                                {domainName && (
-                                  <MigrateToServerButton
-                                    slug={domainName}
-                                    weddingData={getStoredWeddingData()}
-                                  />
-                                )}
               </div>
 
               <div className="border-t border-border/60 my-4 pt-4 space-y-4">
