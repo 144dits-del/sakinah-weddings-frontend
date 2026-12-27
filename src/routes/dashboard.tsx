@@ -385,7 +385,7 @@ function Dashboard() {
   const handleSaveGroom = () => {
     const updated = {
       ...weddingData,
-      groom: { fullName: groomFull, nickname: groomNick, father: groomFather, mother: groomMother },
+      groom: { ...weddingData.groom, fullName: groomFull, nickname: groomNick, father: groomFather, mother: groomMother },
     };
     handleSaveWeddingData(updated);
     localStorage.setItem("sakinah_groom_hide_photo", String(groomHidePhoto));
@@ -394,7 +394,7 @@ function Dashboard() {
   const handleSaveBride = () => {
     const updated = {
       ...weddingData,
-      bride: { fullName: brideFull, nickname: brideNick, father: brideFather, mother: brideMother },
+      bride: { ...weddingData.bride, fullName: brideFull, nickname: brideNick, father: brideFather, mother: brideMother },
     };
     handleSaveWeddingData(updated);
     localStorage.setItem("sakinah_bride_front", String(brideFront));
