@@ -1,7 +1,8 @@
-// Staged authenticated storage API; public rendering and publication remain disabled.
+// Authenticated owner API. Guests read through publicInvitation.ts instead.
 import type { WeddingData } from "@/lib/dummy-data";
 import { supabase } from "@/integrations/supabase/client";
 import { canonical } from "@/features/invitation/services/draftSync";
+import type { PublicWedding } from "../../../../supabase/functions/_shared/publication";
 
 export interface InvitationSummary {
   id: string;
@@ -9,6 +10,7 @@ export interface InvitationSummary {
   slug: string;
   wedding_data: WeddingData;
   published_at: string | null;
+  published_data?: PublicWedding | null; // absent in list and save responses
   created_at: string;
 }
 
@@ -53,6 +55,10 @@ export const invitationApi = {
     if (!validSlug(slug) || input.wedding_data?.subdomain !== slug) throw new Error('Invalid invitation');
     return handleResponse(await authFetch(`/invitations/${slug}`, { method: 'PATCH', body: JSON.stringify(input) }));
   },
+  async setPublished(slug: string, published: boolean): Promise<{ invitation: InvitationSummary }> {
+    if (!validSlug(slug)) throw new Error('Invalid slug');
+    return handleResponse(await authFetch(`/invitations/${slug}/${published ? 'publish' : 'unpublish'}`, { method: 'POST' }));
+  },
 };
 
 // Server writes require owner-scoped readback; local drafts are never removed.
@@ -72,6 +78,12 @@ export const invitationService = {
     if (verified.id !== invitation.id || canonical(verified.wedding_data) !== canonical(input.wedding_data))
       throw new Error('Server readback did not match; local draft is preserved.');
     return verified;
+  },
+  /** Copies the draft stored on the server to the public version, or withdraws it. */
+  async setPublished(slug: string, published: boolean): Promise<InvitationSummary> {
+    const { invitation } = await invitationApi.setPublished(slug, published);
+    if (Boolean(invitation.published_data) !== published) throw new Error('Status publikasi tidak berubah. Coba lagi.');
+    return invitation;
   },
   async migrateLocalToServer(slug: string, weddingData: WeddingData): Promise<InvitationSummary> {
     if (!validSlug(slug) || weddingData?.subdomain !== slug) throw new Error('Invalid local draft slug');

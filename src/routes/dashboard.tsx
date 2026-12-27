@@ -33,8 +33,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { activePackage, getPaymentAccount } from "@/features/payments/liveCheckout";
 import { InvitationExtrasEditor } from "@/features/invitation/components/InvitationExtrasEditor";
 import { ServerSyncCard } from "@/features/invitation/components/ServerSyncCard";
+import { PublishCard } from "@/features/invitation/components/PublishCard";
 import { invitationService } from "@/features/invitation/api/invitationService";
-import { openServerDraft, restoreServerDraft, saveServerDraft, type ServerSync } from "@/features/invitation/services/draftSync";
+import { publicWedding, type PublicWedding } from "../../supabase/functions/_shared/publication";
+import { canonical, openServerDraft, restoreServerDraft, saveServerDraft, type ServerSync } from "@/features/invitation/services/draftSync";
 import { MusicSelector } from "@/features/media/components/MusicSelector";
 import { PackageUpgradeModal } from "@/features/packages/components/PackageUpgradeModal";
 import { getEffectivePackage, canUseFeature, PackageTier, FeatureId } from "@/features/packages/packagePermissions";
@@ -173,6 +175,21 @@ function Dashboard() {
   const serverSyncRef = useRef<ServerSync>(serverSync);
   const serverQueue = useRef<Promise<void>>(Promise.resolve());
 
+  // undefined: not known yet; null: not published.
+  const [published, setPublished] = useState<PublicWedding | null>();
+  const serverSlug = serverSync.slug;
+  const isDraft = serverSync.status === "local-only" || published === null;
+  const publicUrl = serverSlug && typeof window !== "undefined" ? `${window.location.origin}/${serverSlug}` : "";
+
+  useEffect(() => {
+    if (!serverSlug) return;
+    let current = true;
+    invitationService.get(serverSlug)
+      .then((row) => { if (current) setPublished(row.published_data); })
+      .catch(() => { if (current) setPublished(undefined); });
+    return () => { current = false; };
+  }, [serverSlug]);
+
   const updateServerSync = (next: ServerSync) => {
     serverSyncRef.current = next;
     setServerSync(next);
@@ -243,6 +260,31 @@ function Dashboard() {
 
   const saveToServer = (overwrite = false) =>
     runServerAction((email) => saveServerDraft(invitationService, email, serverSyncRef.current.slug, overwrite), overwrite);
+  const changePublication = async (slug: string, publish: boolean) => {
+    try {
+      const row = await invitationService.setPublished(slug, publish);
+      setPublished(row.published_data);
+      toast.success(publish ? "Undangan sudah tayang untuk tamu." : "Undangan ditarik. Tamu tidak bisa membukanya lagi.");
+    } catch (error) {
+      toast.error(error instanceof Error && !(error instanceof TypeError)
+        ? error.message
+        : "Server tidak dapat dihubungi. Status publikasi tidak berubah.");
+    }
+  };
+  // Simpan dulu: yang dipublikasikan server adalah draf di server, dan konflik harus dipilih pengguna.
+  const publishInvitation = () => runServerAction(async (email) => {
+    const next = await saveServerDraft(invitationService, email, serverSyncRef.current.slug);
+    if (next.status === "synced") await changePublication(next.slug, true);
+    return next;
+  });
+  const unpublishInvitation = () => {
+    if (!serverSlug) return;
+    serverQueue.current = serverQueue.current.then(async () => {
+      setServerBusy(true);
+      await changePublication(serverSlug, false);
+      setServerBusy(false);
+    });
+  };
   const loadFromServer = () => {
     const { slug } = serverSyncRef.current;
     runServerAction((email) => slug
@@ -378,7 +420,7 @@ function Dashboard() {
     localStorage.setItem("sakinah_site_title", siteTitle);
     localStorage.setItem("sakinah_site_desc", siteDesc);
     localStorage.setItem("sakinah_site_keywords", siteKeywords);
-    toast.success("Draft nama alamat & SEO tersimpan di browser ini; belum dipublikasikan.");
+    toast.success("Nama alamat & SEO tersimpan di browser ini.");
     syncIfOnServer();
   };
 
@@ -636,7 +678,7 @@ function Dashboard() {
           <div>
             <div className="flex items-center gap-2 mb-1.5">
               <Badge variant="outline" className="border-gold/40 text-gold text-[10px] tracking-wide font-normal">
-                {serverSync.status === "synced" ? "Draft" : "Draft Lokal"}
+                {published ? "Tayang" : serverSync.status === "synced" ? "Draft" : "Draft Lokal"}
               </Badge>
               <span className="text-[11px] text-muted-foreground flex items-center gap-1">
                 <CheckCircle2 className="h-3 w-3 text-emerald-600" /> {serverSync.status === "synced" ? "Tersimpan di Server" : "Tersimpan di Browser"}
@@ -692,6 +734,17 @@ function Dashboard() {
           />
         )}
 
+        {serverSlug && (tab === "Dashboard" || tab === "Pengaturan Umum" || tab === "Kirim Undangan") && (
+          <PublishCard
+            url={publicUrl}
+            published={published === undefined ? undefined : published !== null}
+            hasChanges={canonical(publicWedding(weddingData, serverSlug)) !== canonical(published)}
+            disabled={serverBusy || serverSync.status === "conflict"}
+            onPublish={publishInvitation}
+            onUnpublish={unpublishInvitation}
+          />
+        )}
+
         {/* DEMO PACKAGE SWITCHER */}
         <a href="/billing" className="mb-6 inline-block rounded-full border border-gold px-5 py-2 text-sm">Paket dan pembayaran terverifikasi →</a>
 
@@ -744,13 +797,13 @@ function Dashboard() {
                   {weddingData.subdomain ? (
                     <>
                       <div className="font-mono text-xs mt-2 text-gold font-semibold truncate">
-                        https://sakinah.studio/{weddingData.subdomain}
+                        https://{getBaseDomain()}/{weddingData.subdomain}
                       </div>
                       <Badge variant="outline" className="mt-2 text-[10px] border-amber-500/40 text-amber-600 dark:text-amber-400">
-                        Pending (Belum Dipublikasikan)
+                        {published ? "Sudah tayang" : isDraft ? "Belum dipublikasikan" : "Status belum diperiksa"}
                       </Badge>
                       <p className="text-[11px] text-muted-foreground mt-2 leading-relaxed">
-                        Tautan publik belum aktif karena undangan belum dipublikasikan.
+                        {published ? "Tamu dapat membuka undangan dari tautan ini." : "Tautan aktif setelah undangan dipublikasikan."}
                       </p>
                     </>
                   ) : (
@@ -762,7 +815,7 @@ function Dashboard() {
                         Belum Diatur (Pending)
                       </Badge>
                       <p className="text-[11px] text-muted-foreground mt-2 leading-relaxed">
-                        Simpan nama alamat sebagai draft lokal. Tautan sakinah.studio belum aktif sebelum publikasi melalui server.
+                        Simpan nama alamat sebagai draft lokal. Tautan aktif setelah undangan dipublikasikan.
                       </p>
                     </>
                   )}
@@ -852,6 +905,7 @@ function Dashboard() {
             </div>
 
             {/* Banner Informasi Draf Lokal */}
+            {isDraft && (
             <div className="rounded-2xl border border-gold/20 bg-gradient-to-r from-gold-soft/40 via-cream/30 to-gold-soft/20 p-5 md:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
@@ -872,6 +926,7 @@ function Dashboard() {
                 </Link>
               </div>
             </div>
+            )}
 
             {/* Pintasan Cepat Pengeditan */}
             <div>
@@ -951,7 +1006,7 @@ function Dashboard() {
                       Pengaturan Umum & Domain
                     </div>
                     <p className="text-[10px] text-muted-foreground mt-0.5">
-                      {weddingData.subdomain ? `sakinah.studio/${weddingData.subdomain} (draft)` : "Atur nama alamat dan judul SEO"}
+                      {weddingData.subdomain ? `${getBaseDomain()}/${weddingData.subdomain}${isDraft ? " (draft)" : ""}` : "Atur nama alamat dan judul SEO"}
                     </p>
                   </div>
                 </Link>
@@ -1053,7 +1108,7 @@ function Dashboard() {
               <div>
                 <Label className="text-xs" htmlFor="invitation-slug">Nama alamat undangan</Label>
                                 <div className="flex mt-1.5 items-center rounded-md border border-input overflow-hidden">
-                                  <span className="px-3 text-xs font-mono text-gold whitespace-nowrap">sakinah.studio/</span>
+                                  <span className="px-3 text-xs font-mono text-gold whitespace-nowrap">{getBaseDomain()}/</span>
                                   <Input
                                     id="invitation-slug"
                                     value={domainName}
@@ -1064,7 +1119,7 @@ function Dashboard() {
                                   />
                                 </div>
                                 <p className="text-[10px] text-gold mt-1.5 font-medium">
-                                  Pratinjau format: https://sakinah.studio/{domainName || "nama-kalian"}
+                                  Pratinjau format: https://{getBaseDomain()}/{domainName || "nama-kalian"}
                                 </p>
                                 <p className="mt-2 text-[10px] text-muted-foreground bg-cream/40 px-3 py-2 rounded-lg border border-gold/10">
                                   Ketersediaan alamat diperiksa saat undangan pertama kali disimpan ke server.
@@ -1702,14 +1757,14 @@ function Dashboard() {
                       Tautan Khusus Tamu (Share URL Preview)
                     </Label>
                     <div className="font-mono text-xs text-gold font-bold mt-1 bg-background px-3 py-2 rounded border border-border select-all select-none truncate">
-                      https://sakinah.studio/{weddingData.subdomain || "nama-kalian"}/kepada/{encodeURIComponent(guestName.trim() || "NamaTamu")}-{encodeURIComponent(guestAddress.trim() || "Tempat")} (belum dipublikasikan)
+                      https://{getBaseDomain()}/{weddingData.subdomain || "nama-kalian"}/kepada/{encodeURIComponent(guestName.trim() || "NamaTamu")}-{encodeURIComponent(guestAddress.trim() || "Tempat")} (belum tersedia)
                     </div>
                   </div>
 
-                  <p className="text-xs text-amber-700">Pratinjau format saja. Tautan publik belum tersedia; aktifkan publikasi server sebelum membagikannya.</p>
+                  <p className="text-xs text-amber-700">Pratinjau format saja. Tautan khusus per tamu belum tersedia; bagikan tautan umum dari kartu publikasi di atas.</p>
                   <div className="flex gap-2">
-                    <Button disabled title="Publikasi server belum tersedia" className="bg-emerald-600 text-white rounded-full text-xs font-semibold">Kirim via WhatsApp</Button>
-                    <Button disabled title="Publikasi server belum tersedia" variant="outline" className="rounded-full text-xs font-semibold"><Copy className="h-4 w-4 mr-1.5" /> Salin Tautan</Button>
+                    <Button disabled title="Tautan khusus per tamu belum tersedia" className="bg-emerald-600 text-white rounded-full text-xs font-semibold">Kirim via WhatsApp</Button>
+                    <Button disabled title="Tautan khusus per tamu belum tersedia" variant="outline" className="rounded-full text-xs font-semibold"><Copy className="h-4 w-4 mr-1.5" /> Salin Tautan</Button>
                   </div>
                 </div>
               </div>

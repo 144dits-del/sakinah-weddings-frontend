@@ -22,6 +22,7 @@ interface BurgundyProps {
   mainEvent?: "akad" | "resepsi";
   timezone?: string;
   aesthetic?: "classic" | "genz";
+  published?: boolean;
 }
 
 const dateText = (value?: string, options?: Intl.DateTimeFormatOptions) => {
@@ -47,7 +48,10 @@ const Countdown: React.FC<{ target: number }> = ({ target }) => {
 export const BurgundyInvitation: React.FC<BurgundyProps> = ({
   data, page, tier, guestName, guestAddress, guestToken, guestQuota, onOpenInvitation, tab = "home", extras, mainEvent, timezone,
   aesthetic = "genz",
+  published = false,
 }) => {
+  // Sample song, counter, dress code and hashtags were never entered by the couple.
+  const showDemoExtras = aesthetic === "genz" && !published;
   const [activePhoto, setActivePhoto] = useState<string | null>(null);
   const [slideIndex, setSlideIndex] = useState(0);
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
@@ -211,7 +215,7 @@ export const BurgundyInvitation: React.FC<BurgundyProps> = ({
             </div>
           )}
 
-          {aesthetic === "genz" && (
+          {showDemoExtras && (
             <div className="genz-player-widget">
               <div className="genz-vinyl">💿</div>
               <div className="genz-player-info">
@@ -228,7 +232,7 @@ export const BurgundyInvitation: React.FC<BurgundyProps> = ({
           <p className="burgundy-date">{dateText(first?.date, { weekday: "long" })}</p>
           {target !== null && <><p className="burgundy-overline">MENUJU HARI BAHAGIA</p><Countdown target={target} /></>}
 
-          {aesthetic === "genz" && (
+          {showDemoExtras && (
             <div className="genz-love-section">
               {hearts.map((h) => (
                 <span
@@ -312,7 +316,7 @@ export const BurgundyInvitation: React.FC<BurgundyProps> = ({
             </div>
           )}
 
-          {aesthetic === "genz" && (
+          {showDemoExtras && (
             <div className="genz-dresscode-card">
               <p className="burgundy-overline">OUTFIT INSPIRATION</p>
               <h3 style={{ fontSize: "1.35rem", margin: "6px 0 2px", color: "#283618", fontWeight: 700 }}>
@@ -373,7 +377,7 @@ export const BurgundyInvitation: React.FC<BurgundyProps> = ({
             {videoUrls.map((url, i) => <div className="burgundy-video" key={`${url}-${i}`}>{activeVideo === url ? <><iframe title={`Video pernikahan ${i + 1}`} src={url} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen /><button type="button" onClick={() => setActiveVideo(null)}>Tutup video</button></> : <button type="button" onClick={() => setActiveVideo(url)}>Putar video {i + 1} ▶</button>}</div>)}
           </div>}
 
-          {aesthetic === "genz" && (
+          {showDemoExtras && (
             <div className="genz-hashtag-box">
               <p className="burgundy-overline">OFFICIAL HASHTAGS</p>
               <h3 style={{ fontSize: "1.25rem", margin: "6px 0 8px", color: "#283618", fontWeight: 700 }}>

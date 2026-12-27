@@ -17,7 +17,8 @@ export type MusicSelection =
   | { kind: "youtube"; url: string };
 
 const key = (subdomain: string) => `sakinah_music_${encodeURIComponent(subdomain || "default")}`;
-const defaultSelection = (): MusicSelection => ({ kind: "builtin", title: DEFAULT_MUSIC });
+export const DEFAULT_MUSIC_SELECTION: MusicSelection = { kind: "builtin", title: DEFAULT_MUSIC };
+const defaultSelection = (): MusicSelection => DEFAULT_MUSIC_SELECTION;
 
 /** Only standard video/watch links are supported; this is an embed URL, never an audio stream. */
 export function parseYouTubeVideoUrl(value: string): string | null {

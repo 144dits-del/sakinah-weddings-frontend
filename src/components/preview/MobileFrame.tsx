@@ -8,7 +8,7 @@ import { resolveTheme } from "@/lib/theme-resolver";
 import { BurgundyInvitation } from "./BurgundyInvitation";
 import { canUseFeature, getEffectivePackage, type PackageTier } from "@/features/packages/packagePermissions";
 import type { InvitationExtras } from "@/features/invitation/services/invitationExtras";
-import { builtinAudioUrl, getEffectiveMusicSelection, parseYouTubeVideoUrl, type MusicSelection } from "@/features/media/services/musicService";
+import { builtinAudioUrl, DEFAULT_MUSIC_SELECTION, getEffectiveMusicSelection, parseYouTubeVideoUrl, type MusicSelection } from "@/features/media/services/musicService";
 import { findGuestByToken } from "@/features/guests/services/guestService";
 import { GuestQRCodeModal } from "@/features/guests/components/GuestQRCodeModal";
 
@@ -24,6 +24,8 @@ interface MobileFrameProps {
   extras?: InvitationExtras;
   aesthetic?: "classic" | "genz";
   fullPage?: boolean;
+  /** Guest view: only server data, nothing from this browser and no demo content. */
+  published?: boolean;
 }
 
 export const MobileFrame: React.FC<MobileFrameProps> = ({
@@ -38,11 +40,15 @@ export const MobileFrame: React.FC<MobileFrameProps> = ({
   extras,
   aesthetic = "genz",
   fullPage = false,
+  published = false,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isPlayingSound, setIsPlayingSound] = useState(false);
   const [rawTier, setRawTier] = useState<PackageTier>(() => getEffectivePackage());
-  const [musicSelection, setMusicSelection] = useState<MusicSelection>(() => getEffectiveMusicSelection(weddingData.subdomain, getEffectivePackage()));
+  const readMusic = () => published
+    ? DEFAULT_MUSIC_SELECTION
+    : getEffectiveMusicSelection(weddingData.subdomain, getEffectivePackage());
+  const [musicSelection, setMusicSelection] = useState<MusicSelection>(readMusic);
 
   const [audioError, setAudioError] = useState("");
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -53,7 +59,7 @@ export const MobileFrame: React.FC<MobileFrameProps> = ({
     { id: "acara" as const, label: "Acara", Icon: CalendarDays },
     { id: "galeri" as const, label: "Galeri", Icon: Images },
     { id: "rsvp" as const, label: "RSVP", Icon: MessageCircle },
-  ];
+  ].filter(({ id }) => !published || id === "home" || id === "acara"); // gallery and wishes are not on the server yet
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -68,15 +74,14 @@ export const MobileFrame: React.FC<MobileFrameProps> = ({
     tierOverride ?? (guestToken && matchedGuest && rawTier === "Sakinah" ? "Warahmah" : rawTier);
 
   const themeConfig = resolveTheme(themeId);
-  const invitation = weddingToInvitation(weddingData, themeConfig.id);
+  const invitation = weddingToInvitation(weddingData, themeConfig.id, published ? [] : undefined);
   const musicUrl = canUseFeature(tier, "bg_music") ? builtinAudioUrl(musicSelection) : null;
   const mainEvent = weddingData.mainEvent;
 
   useEffect(() => {
     const refresh = () => {
-      const effectiveTier = getEffectivePackage();
-      setRawTier(effectiveTier);
-      setMusicSelection(getEffectiveMusicSelection(weddingData.subdomain, effectiveTier));
+      setRawTier(getEffectivePackage());
+      setMusicSelection(readMusic());
     };
     refresh();
     window.addEventListener("sakinah_music_updated", refresh);
@@ -87,7 +92,7 @@ export const MobileFrame: React.FC<MobileFrameProps> = ({
       window.removeEventListener("sakinah_package_changed", refresh);
       window.removeEventListener("storage", refresh);
     };
-  }, [weddingData.subdomain]);
+  }, [weddingData.subdomain, published]);
 
   useEffect(() => { setAudioError(""); }, [musicUrl]);
   const externalVideo = tier === "Warahmah" && musicSelection.kind === "youtube"
@@ -239,9 +244,9 @@ export const MobileFrame: React.FC<MobileFrameProps> = ({
         ) : (
           <>
             <div ref={scrollRef} onScroll={handleScroll} data-testid="invitation-scroll" className="flex-1 min-h-0 overflow-y-auto overscroll-contain scrollbar-none w-full animate-fade-in">
-              <BurgundyInvitation data={invitation} tier={tier} extras={extras} mainEvent={mainEvent} timezone={weddingData.timezone} page="contents" tab={activeTab} guestName={guestName} guestAddress={guestAddress} guestToken={guestToken} guestQuota={guestQuota} aesthetic={aesthetic} />
+              <BurgundyInvitation data={invitation} tier={tier} extras={extras} mainEvent={mainEvent} timezone={weddingData.timezone} page="contents" tab={activeTab} guestName={guestName} guestAddress={guestAddress} guestToken={guestToken} guestQuota={guestQuota} aesthetic={aesthetic} published={published} />
             </div>
-            <nav className="burgundy-bottom-nav" aria-label="Navigasi undangan">
+            <nav className="burgundy-bottom-nav" aria-label="Navigasi undangan" style={{ gridTemplateColumns: `repeat(${tabs.length}, 1fr)` }}>
               {tabs.map(({ id, label, Icon }) => (
                 <button key={id} type="button" onClick={() => switchTab(id)} aria-current={activeTab === id ? "page" : undefined} className={activeTab === id ? "is-active" : ""}>
                   <Icon size={18} strokeWidth={1.7} aria-hidden="true" /><span>{id === "rsvp" && tier === "Sakinah" ? "Ucapan" : label}</span>
