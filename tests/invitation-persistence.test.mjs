@@ -32,7 +32,11 @@ test('frontend source uses Supabase session, readback and no offline success fal
   assert.match(svc, /supabase\.auth\.getUser\(\)/);
   assert.match(svc, /const \{ invitation: verified \} = await invitationApi\.get\(input\.slug\)/);
   assert.doesNotMatch(svc, /sakinah_access_token|localStorage|removeLocalWeddingData|async publish\(/);
-  const button = source('../src/features/invitation/components/MigrateToServerButton.tsx');
-  assert.match(button, /disabled/);
-  assert.doesNotMatch(button, /onClick|Sudah di Server/);
+  const card = source('../src/features/invitation/components/ServerSyncCard.tsx');
+  assert.match(card, /Undangan belum dipublikasikan/);
+});
+
+test('service role can store drafts on projects without automatic table grants', () => {
+  const sql = source('../supabase/migrations/20261227000000_invitation_service_role_grants.sql');
+  assert.match(sql, /grant select, insert, update on public\.sakinah_invitations to service_role/);
 });

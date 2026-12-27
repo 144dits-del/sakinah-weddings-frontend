@@ -112,7 +112,7 @@ const onboardingKey = (email: string) => `sakinah_onboarding_v1_${encodeURICompo
 const weddingKey = (email: string) => `${STORAGE_KEY}_${encodeURIComponent(email.trim().toLowerCase())}`;
 const currentEmail = () => localStorage.getItem("sakinah_user_email")?.trim().toLowerCase() || "";
 
-const parseWedding = (saved: string | null): WeddingData | null => {
+export const parseWedding = (saved: string | null): WeddingData | null => {
   if (!saved) return null;
   try {
     const parsed = JSON.parse(saved);

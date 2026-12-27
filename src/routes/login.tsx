@@ -5,6 +5,8 @@ import { Label } from "@/components/ui/label";
 import { useState } from "react";
 import { getNextOnboardingPath } from "@/features/onboarding/services/onboardingService";
 import { supabase } from "@/integrations/supabase/client";
+import { invitationService } from "@/features/invitation/api/invitationService";
+import { openServerDraft } from "@/features/invitation/services/draftSync";
 
 export const Route = createFileRoute("/login")({
   component: Login,
@@ -21,8 +23,11 @@ function Login() {
       const { data, error: signInError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
       if (signInError || !data.user || !data.session) throw Error('Email atau kata sandi tidak valid.');
       // The email key only finds pre-existing local drafts; payment ownership is auth.uid().
-      localStorage.setItem("sakinah_user_email", data.user.email || email.trim().toLowerCase());
-      window.location.href = getNextOnboardingPath(data.user.email || email.trim().toLowerCase());
+      const userEmail = data.user.email || email.trim().toLowerCase();
+      localStorage.setItem("sakinah_user_email", userEmail);
+      // An invitation saved from another browser skips onboarding here.
+      const onServer = await openServerDraft(invitationService, userEmail).then((sync) => sync.slug !== null, () => false);
+      window.location.href = onServer ? "/dashboard" : getNextOnboardingPath(userEmail);
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Tidak dapat masuk.'); }
   };
 
