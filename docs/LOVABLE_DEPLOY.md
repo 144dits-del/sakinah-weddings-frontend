@@ -8,9 +8,11 @@ Buka pengaturan GitHub di project Lovable dan lihat nama branch aktifnya. Commit
 
 ## 2. Isi secret
 
-Di **More → Secrets**, tambahkan `SAKINAH_APP_ORIGIN` dengan alamat tempat pengguna membuka aplikasi, saat ini `https://sakinahweb.lovable.app`. Tulis tanpa garis miring di akhir. Hanya satu alamat yang diterima, sehingga simpan server tidak berfungsi dari alamat lain, termasuk pratinjau di editor Lovable.
+Di **More → Secrets**, tambahkan `SAKINAH_APP_ORIGIN` dengan alamat tempat pengguna membuka aplikasi, yaitu `https://sakinah.studio`. Tulis tanpa garis miring di akhir. Hanya satu alamat yang diterima, sehingga simpan server tidak berfungsi dari alamat lain, termasuk pratinjau di editor Lovable.
 
 Jangan isi `SAKINAH_PAYMENTS_ENABLED`. Tanpa secret itu, checkout tetap mati.
+
+`sakinah.studio` berjalan di Cloudflare, terpisah dari tombol Publish di Lovable. Setiap perubahan di `main` perlu dipasang dengan `npm run build:cloudflare` lalu `npm run deploy` (Node 22, sudah `wrangler login`). Alamat ini juga tertulis di `src/lib/utils.ts`; ubah keduanya bersamaan.
 
 ## 3. Kirim permintaan ini di chat Lovable
 
