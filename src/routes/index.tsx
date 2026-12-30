@@ -34,7 +34,7 @@ const TEMPLATES = [
 ];
 
 const features = [
-  { icon: Globe, title: "Draft Alamat Undangan", desc: "Pratinjau format sakinah.studio/nama-kalian (belum dipublikasikan)" },
+  { icon: Globe, title: "Alamat Undangan Sendiri", desc: "Pilih nama kalian, termasuk di paket gratis" },
   { icon: Users, title: "RSVP Tamu", desc: "Konfirmasi kehadiran otomatis" },
   { icon: ImageIcon, title: "Galeri Foto", desc: "Album kenangan tanpa batas" },
   { icon: Music, title: "Musik Latar", desc: "Lagu romantis pilihan kalian" },

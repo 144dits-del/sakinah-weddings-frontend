@@ -33,7 +33,7 @@ export function OnboardingShell({ step, eyebrow, title, subtitle, children }: {
     <div className="mx-auto max-w-6xl px-5 pb-20 pt-6 sm:px-8 sm:pt-10">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#dfd3c2] pb-6">
         <a href="/" className="font-display text-2xl text-[#755a3d]">Sakinah<span className="text-[#b38c58]">Web</span></a>
-        <span className="rounded-full border border-[#d6c5ad] px-4 py-2 text-xs font-semibold tracking-wide text-[#765c46]">SIMULASI LOKAL · BUKAN LAYANAN AKTIF</span>
+        <span className="rounded-full border border-[#d6c5ad] px-4 py-2 text-xs font-semibold tracking-wide text-[#765c46]">PEMBAYARAN BELUM AKTIF</span>
       </header>
       <div className="grid gap-10 pt-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16 lg:pt-16">
         <aside className="lg:sticky lg:top-10 lg:self-start">
@@ -44,7 +44,7 @@ export function OnboardingShell({ step, eyebrow, title, subtitle, children }: {
               <span className="truncate">{item.title}</span>
             </li>)}
           </ol>
-          <p className="mt-7 hidden text-sm leading-7 text-[#8d8074] lg:block">Setiap pilihan disimpan hanya di browser ini. Tidak ada akun, pembayaran, atau publikasi sungguhan.</p>
+          <p className="mt-7 hidden text-sm leading-7 text-[#8d8074] lg:block">Pilihan disimpan di browser ini dulu. Undangan bisa disimpan ke server dan dipublikasikan dari dashboard.</p>
         </aside>
         <section className="min-w-0">
           <p className="mb-3 text-xs font-bold uppercase tracking-[.23em] text-[#a27b51]">{eyebrow} · Langkah {active + 1} dari 4</p>

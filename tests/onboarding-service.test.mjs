@@ -54,12 +54,26 @@ test('another account draft causes local collision; own slug does not', () => {
   assert.equal(checkDomainAvailability('adi-rara', 'a@example.com').reason, 'unverified');
 });
 
-test('free activation rejects unverified domain and missing couple names', () => {
-  saveOnboardingProgress('a@example.com', { packageId: 'p1', domainPending: 'adi-rara', domainSkipped: true });
+test('free activation rejects missing names and an unusable or undecided address', () => {
+  saveOnboardingProgress('a@example.com', { packageId: 'p1', domainPending: 'admin' });
   assert.throws(() => activateFreeWedding('a@example.com'), /names/);
   saveOnboardingProgress('a@example.com', { weddingData: { groom: { fullName: 'Ada' }, bride: { fullName: 'Rara' } } });
-  assert.throws(() => activateFreeWedding('a@example.com'), /Domain/);
+  assert.throws(() => activateFreeWedding('a@example.com'), /Alamat/);
+  saveOnboardingProgress('a@example.com', { domainPending: '' });
+  assert.throws(() => activateFreeWedding('a@example.com'), /Alamat/);
+  saveOnboardingProgress('b@example.com', { domainPending: 'adi-rara' });
+  saveOnboardingProgress('a@example.com', { domainPending: 'adi-rara' });
+  assert.throws(() => activateFreeWedding('a@example.com'), /Alamat/);
   assert.equal(getOnboardingProgress('a@example.com').completed, false);
+});
+
+test('free activation keeps the chosen address as the draft subdomain', () => {
+  saveOnboardingProgress('a@example.com', { packageId: 'p1', domainPending: 'Radit Dila',
+    weddingData: { groom: { fullName: 'Radit' }, bride: { fullName: 'Dila' } } });
+  const done = activateFreeWedding('a@example.com');
+  assert.equal(done.completed, true);
+  assert.equal(done.weddingData.subdomain, 'radit-dila');
+  assert.equal(done.domainPending, '');
 });
 
 test('explicitly skipped domain permits idempotent local free draft, not a public website', () => {
