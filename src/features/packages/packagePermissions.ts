@@ -42,7 +42,7 @@ export const PACKAGE_CATALOG: Record<PackageTier, PackageMeta> = {
     maxPhotos: 10,
     features: [
       "Satu desain aktif Warahmah • Burgundy",
-      "Pratinjau alamat sakinah.studio/nama-kalian (draft lokal)",
+      "Alamat undangan sendiri, bisa dipublikasikan",
       "WhatsApp Share Link gratis setelah undangan dipublikasikan",
       "Melodi original Sakinah yang dapat diputar (musik bawaan gratis)",
       "Kado digital & amplop transfer bank / QRIS",

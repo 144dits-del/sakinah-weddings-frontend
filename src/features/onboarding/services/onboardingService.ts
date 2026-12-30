@@ -158,15 +158,18 @@ export function activateFreeWedding(email: string): OnboardingProgress {
   if (progress.completed) return progress;
   if (!progress.weddingData.groom.fullName.trim() || !progress.weddingData.bride.fullName.trim())
     throw new Error('Couple names are required');
-  if (!progress.domainSkipped || progress.domainPending || progress.weddingData.subdomain || progress.customDomain)
-    throw new Error('Domain cannot be verified locally; explicitly skip it to create a local draft');
+  const address = checkDomainAvailability(progress.domainPending, email);
+  if (!progress.domainSkipped && !address.locallyAvailable)
+    throw new Error('Alamat undangan belum dipilih atau tidak dapat dipakai. Ubah alamat atau lewati.');
   // Completion is written by this service, not accepted through the public patch API.
   const completed: OnboardingProgress = {
     ...progress,
     completed: true,
     step: 'domain',
     localOnly: true,
-    weddingData: { ...progress.weddingData, subdomain: '' },
+    domainPending: '',
+    // Only a draft address: the server checks that it is free when the invitation is saved there.
+    weddingData: { ...progress.weddingData, subdomain: progress.domainSkipped ? '' : address.slug },
   };
   storage()?.setItem(emailKey(email), JSON.stringify(completed));
   setStoredWeddingData(completed.weddingData);

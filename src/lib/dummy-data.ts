@@ -58,7 +58,7 @@ const retiredTemplates: Template[] = [
 ];
 
 export const packages: Package[] = [
-  { id: "p1", name: "Sakinah", price: 0, features: ["Draft lokal", "Satu desain undangan", "Pratinjau sakinah.studio/nama-kalian", "Bagikan tautan setelah publikasi", "Musik bawaan (jika tersedia)"] },
+  { id: "p1", name: "Sakinah", price: 0, features: ["Satu desain undangan", "Alamat undangan sendiri", "Bagikan tautan setelah publikasi", "Musik bawaan (jika tersedia)"] },
   { id: "p2", name: "Mawaddah", price: 89000, originalPrice: 100000, highlight: true, features: ["Akses fitur demo Mawaddah", "Satu desain undangan", "Cerita cinta", "Galeri foto tanpa batas (dibatasi kapasitas browser)", "Slide cover", "Kado digital"] },
   { id: "p3", name: "Warahmah", price: 199000, features: ["Akses fitur demo Warahmah", "Semua fitur Mawaddah", "RSVP & check-in lokal", "Galeri video", "Pratinjau video undangan"] },
 ];
