@@ -39,6 +39,16 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    // Sign-in needs https, and the invitation server accepts one origin: https without www.
+    const url = new URL(request.url);
+    if (
+      url.hostname === "www.sakinah.studio" ||
+      (url.hostname === "sakinah.studio" && url.protocol === "http:")
+    ) {
+      url.hostname = "sakinah.studio";
+      url.protocol = "https:";
+      return Response.redirect(url.href, 308);
+    }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

@@ -5,7 +5,7 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-// The only host that serves published invitations. Change it here once another domain is connected.
+// Must match the SAKINAH_APP_ORIGIN secret: the server accepts saves from this host only.
 export function getBaseDomain() {
-  return "sakinahweb.lovable.app";
+  return "sakinah.studio";
 }
